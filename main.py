@@ -45,6 +45,8 @@ class HealthResponse(BaseModel):
 async def lifespan(app: FastAPI):
     with ThreadPoolExecutor(max_workers=1) as pool:
         app.state.classifier = pool.submit(load_classifier)
+        if os.getenv("BHAVANA_CHECK_CONNECTION") == "1":
+            pool.submit(ai.connection_check)
         yield
 
 

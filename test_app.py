@@ -29,6 +29,7 @@ def client(monkeypatch, tmp_path, classifier):
         monkeypatch.setenv(name, value)
     for name in ("VERCEL", "KV_REST_API_URL", "KV_REST_API_TOKEN"):
         monkeypatch.delenv(name, raising=False)
+    monkeypatch.delenv("BHAVANA_CHECK_CONNECTION", raising=False)
     monkeypatch.setenv("BHAVANA_PUBLIC", "false")
     monkeypatch.setattr(limits, "DB", tmp_path / "demo.db")
     monkeypatch.setattr(limits, "_buckets", limits.OrderedDict())
@@ -375,3 +376,15 @@ def test_public_rate_guard(public, monkeypatch):
         if response.status_code == 429:
             break
     assert response.status_code == 429
+
+
+def test_check_connection(monkeypatch, caplog):
+    monkeypatch.setenv("OPENAI_API_KEY", ' "test-value" \r\n')
+    ai.normalize_key()
+    get = MagicMock()
+    monkeypatch.setattr(ai.httpx, "get", get)
+    get.return_value.status_code = 200
+    ai.connection_check()
+    assert get.call_args.kwargs["headers"]["Authorization"] == "Bearer test-value"
+    assert "HTTP 200" in caplog.text
+    assert "test-value" not in caplog.text

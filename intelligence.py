@@ -27,6 +27,36 @@ load_dotenv(Path(__file__).with_name(".env"), encoding="utf-8-sig")
 DB = Path(__file__).with_name("usage.sqlite3")
 
 
+def normalize_key():
+    """Handle surrounding whitespace from a pasted hosting secret."""
+    if "OPENAI_API_KEY" in os.environ:
+        key = os.environ["OPENAI_API_KEY"].strip()
+        if len(key) >= 2 and key[0] == key[-1] and key[0] in ("'", '"'):
+            key = key[1:-1].strip()
+        os.environ["OPENAI_API_KEY"] = key
+
+
+normalize_key()
+
+
+def connection_check():
+    """Optional metadata-only check. Never log headers, response bodies or errors."""
+    from urllib.parse import quote
+
+    logger = logging.getLogger("uvicorn.error")
+    try:
+        name = quote(os.getenv("GPT_MODEL", "gpt-6-luna"), safe="")
+        result = httpx.get(
+            "https://api.openai.com/v1/models/" + name,
+            headers={"Authorization": "Bearer " + os.environ["OPENAI_API_KEY"]},
+            timeout=8,
+            follow_redirects=False,
+        )
+        logger.warning("Bhavana metadata check HTTP %s", result.status_code)
+    except Exception as exc:
+        logger.warning("Bhavana metadata check failed: %s", type(exc).__name__)
+
+
 def authorize(code):
     if limits.public():
         if not os.getenv("OPENAI_API_KEY"):
@@ -349,7 +379,13 @@ def review(text, mode, language, audio):
         if isinstance(exc, openai.APITimeoutError):
             reason = "GPT timed out. Check the connection."
         elif isinstance(exc, openai.APIConnectionError):
-            reason = "Could not connect to OpenAI. Check internet or proxy settings."
+            reason = "Could not connect to OpenAI."
+            cause = exc.__cause__
+            for _ in range(4):
+                if cause is None:
+                    break
+                reason += " " + type(cause).__name__
+                cause = cause.__cause__
         elif code == "insufficient_quota":
             reason = (
                 "OpenAI reported insufficient quota. Check the API project billing."
