@@ -6,3 +6,6 @@ __pycache__/
 
 usage.sqlite3*
 .pytest_cache/
+.env.*
+!.env.example
+.ruff_cache/

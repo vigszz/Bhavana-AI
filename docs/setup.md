@@ -15,10 +15,10 @@ If model loading fails, check that `models/model.onnx` is 118,219,079 bytes. A s
 
 ## Windows
 
-1. Close any previous server on port 8000. If moving an existing installation, keep a backup and copy your private `.env` and `usage.sqlite3` beside `main.py` to retain settings and usage counts.
+1. Close any previous server on port 8000. If moving an existing installation, keep a backup and copy your private `.env` and `usage.sqlite3` beside `main.py` to retain private-mode settings and counts. Public mode uses separate counters.
 2. Double-click Start-Bhavana.cmd. It creates an isolated .venv and opens .env in Notepad on first launch. Save the file and close Notepad to continue. Initial installation needs internet. Leave credentials empty for local mode.
-3. For cloud features, set OPENAI_API_KEY to your own key and BHAVANA_ACCESS_CODE to a NEW random ASCII string of at least 12 characters. Keep the code private. Restart after editing .env. Never commit .env.
-4. Open http://127.0.0.1:8000 in Chrome or Edge, not index.html. Open Settings and enter only the access code. Check Use GPT for full analysis. Choose a listening mode and type, select an example or press Record voice.
+3. For cloud features, set `OPENAI_API_KEY` only on the server. Use `BHAVANA_PUBLIC=true` for a code-free demo. Restart after editing `.env`. Never commit this file.
+4. Open http://127.0.0.1:8000 in Chrome or Edge, not index.html. In public mode visitors skip sign-in. Check Use GPT for full analysis. Choose a listening mode and type, select an example or press Record voice.
 5. Stop & send (or 30 seconds) uploads the clip for transcription. Discard cancels before upload. Review the transcript. Editing removes associated voice measurements to avoid linking them to changed text. Press Reflect with me. Listen is optional. Expand Explore your emotions for the trajectory and evidence. A saved reflection is a snapshot, not conversation memory.
 
 ### VS Code alternative
@@ -50,12 +50,33 @@ Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/analyze -ContentType a
 
 The [interactive API documentation](http://127.0.0.1:8000/docs) lists request schemas. The optional `Test_Reflections.py` script can spend up to four paid GPT requests.
 
+## Public demo limits
+
+For a new installation start with [the template](../.env.example). To upgrade a previous private installation, keep your key, set `BHAVANA_PUBLIC=true`, set `DAILY_ANALYSES=10` and `DAILY_CALLS=100`, and check the remaining settings against the template. Existing environment variables take precedence. With the flag absent or false, private mode still requires a new `BHAVANA_ACCESS_CODE` of at least 12 ASCII characters. Use different credentials for local experiments and production.
+
+| Feature | Daily attempts per browser | Estimated cents reserved per attempt |
+|---|---:|---:|
+| GPT analysis | 10 | 3 |
+| Transcription | 5 | 1 |
+| AI playback | 5 | 5 |
+| Rewrite | 5 | 3 |
+
+- **Shared limits.** The site allows up to 100 paid attempts per UTC day across all visitors. An IP address shares a limit of 40 per day and 5 per minute. Free text has no daily quota. Each server process also limits general requests to 60 per minute per IP and transcription uploads to 12.
+- **Estimated spend.** The default daily allowance is 100 cents in estimated reserves. Each attempt consumes its configured reserve before calling OpenAI, even if the call fails. The first applicable limit wins. For example, 33 GPT analyses reserve 99 cents, so another 3-cent request is blocked. These are planning assumptions, independent of the provider's actual charges. Monitor billing and adjust `RESERVE_*_CENTS` for your models. Set `DAILY_BUDGET_CENTS=0` to pause paid features.
+- **Visitor privacy.** A random HttpOnly cookie identifies a browser until 00:00 UTC (05:30 IST). Clearing cookies can reset the browser allowance. Direct requests without cookies use a network allowance. Daily counters use keyed hashes of browser identifiers and IP addresses. The counters store no message text or audio. SQLite removes expired counters on the next access. Shared Redis keys expire at reset.
+- **Fallback.** Limits and availability errors route text analysis to MiniLM. Transcription, AI playback and rewriting need their own paid slots. Browser speech may be available instead. Visitors can check their counts in Settings.
+
+### Shared hosting
+
+On one persistent machine, public mode can use SQLite. For multiple instances configure one shared Upstash Redis database for the deployment. Set `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` and a stable random `BHAVANA_VISITOR_SECRET` of at least 32 characters as backend secrets. Generate the latter locally with `python -c "import secrets; print(secrets.token_urlsafe(32))"`. Use a separate database for staging. Disable eviction so quota keys survive until reset.
+
+The app reserves counters together in a single Redis script. When `VERCEL=1` or a Redis setting is present, missing storage credentials or a failed reservation disable paid requests. On Vercel the app uses the platform's `x-vercel-forwarded-for` header. For other hosts, configure the ASGI server to trust only the actual reverse proxy. Add edge rate limiting before public launch. Validate that the hosting plan can serve the ONNX weights and audio dependencies.
+
 ## Controls and data flow
 - GPT is primary when explicitly enabled. It receives the text, mode, response language and usable numeric acoustic summary. The 24 labels plus neutral and uncertain, up to three secondary labels, valence, arousal, intensity and narrative are estimates. Exact excerpt checks cannot verify an interpretation. Modes and language instructions apply to GPT only. Typing is animated after validation. No chat memory.
 - Choose a supported `GPT_MODEL` in `.env`. Your account must support the configured model, Responses API, structured outputs and the configured reasoning setting. If denied, incomplete or over quota, check the notice and Settings. MiniLM takes over on failure. TRANSCRIPTION_MODEL defaults to gpt-transcribe. TTS_MODEL defaults to gpt-4o-mini-tts. Models depend on provider availability. 
 - Transcription sends audio to OpenAI regardless of the text analysis checkbox. Audio playback and rewrite send the corresponding text separately when clicked. Browser voice can use device-provider services. Cached MP3s are cleared on New reflection. Bhavana does not archive raw audio. Upload handling may use temporary files. OpenAI data handling is separate. Keep external tracing disabled.
 - Only save reflections on a trusted device. Browser history is unencrypted, opt-in and includes any applied correction and available voice metrics. Local feedback does not retrain the model. Delete saved items through History. Copy and PNG exports leave the app under your control.
-- SQLite usage.sqlite3 stores daily request counts and reported token counts, no messages. GPT analysis defaults to five attempts per UTC day (DAILY_ANALYSES=5). The separate shared DAILY_CALLS cap and CALLS_PER_MINUTE still apply. The template uses 15 total attempts/day and 5/minute. Existing .env values are preserved. These limits count attempts rather than dollars. Check your provider dashboard for billing. Failed GPT requests can use an analysis slot. Audio, playback and rewrites count only against shared limits. The local model remains available after limits are reached.
 - Audio limits are 2 MB and 30 seconds in the UI. Very quiet/short files are rejected. Quality checks are heuristic. The first Librosa call can take extra time. Pitch is estimated by Praat. RMS energy, pauses and silence use Librosa and NumPy. Jitter and shimmer are withheld unless voicing is unusually stable. These features have no validated diagnostic or emotion-detection accuracy.
 - The safety response is a limited English template triggered by selected phrases or a GPT flag. It can miss danger or misinterpret context. This app is not a clinician, crisis service or emergency monitor.
 

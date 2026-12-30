@@ -28,12 +28,12 @@ Bhavana lets you choose what you need from a reflection. **Just listen** keeps t
 
 | | Local text | Optional cloud features |
 |---|---|---|
-| Access | No API key or access code | Server-side OpenAI key and a private demo code |
+| Access | No API key or access code | Server-side OpenAI key · no visitor login in public mode |
 | Analysis | Fine-tuned multilingual MiniLM on CPU | GPT with 24 emotions plus neutral and uncertain |
 | Output | Six model scores and a caution when context is unclear | Reflection, supporting excerpts, emotional trajectory and rewrites |
 | Audio | Typed input, optional browser speech | Transcription, acoustic measurements and AI playback |
 
-The screenshots show the app running locally. This repository includes the MiniLM model through Git LFS. The cloud features require separate setup.
+The screenshots show the app running locally. This repository includes the MiniLM model through Git LFS. In public mode, the host supplies the key. Visitors can select **Use GPT** without entering credentials. Each browser gets up to 10 GPT analyses, 5 recordings, 5 AI playbacks and 5 rewrites per UTC day, subject to [shared limits](docs/setup.md#public-demo-limits). Choose **Settings → Check usage** for your counts.
 
 ## How it works
 
@@ -91,6 +91,7 @@ See the [setup and testing guide](docs/setup.md) for macOS, Linux, API examples,
 
 ## Privacy and limits
 
+- Public mode sets an anonymous browser cookie until midnight UTC. Network limits also apply.
 - Local text analysis stays on the machine running the server. Recording sends audio to OpenAI when you submit it or reach 30 seconds, even if GPT text analysis is off.
 - Cloud analysis sends the text and available voice summary. Rewriting and AI playback send text separately. Browser speech may use device-provider services.
 - Saved reflections stay in unencrypted browser storage until deleted. Bhavana does not use them as conversation memory.

@@ -20,7 +20,12 @@ let busy = false,
   player,
   cache = new Map(),
   serial = 0;
-const privacy =
+const publicDemo = document.documentElement.dataset.public === "true";
+document.getElementById("privateSettings").hidden = publicDemo;
+document.getElementById("demoHelp").hidden = !publicDemo;
+const privacy = publicDemo
+  ? "No sign-in needed · Select Use GPT for a personal reflection, or leave it off for MiniLM."
+  :
   "Private by default · Local MiniLM · Six emotions. For thoughtful responses, enter your code in Settings and enable GPT.";
 note.textContent = privacy;
 cloud.onchange = () => {
@@ -82,7 +87,7 @@ async function request(path, obj) {
   let res = await fetch("/" + path, {
     method: obj ? "POST" : "GET",
     headers: {
-      "X-Demo-Code": code.value.trim(),
+      ...(publicDemo ? {} : { "X-Demo-Code": code.value.trim() }),
       ...(!form && obj ? { "Content-Type": "application/json" } : {}),
     },
     body: obj ? (form ? obj : JSON.stringify(obj)) : undefined,
@@ -101,6 +106,18 @@ async function request(path, obj) {
 async function usage() {
   try {
     let a = await (await request("usage")).json();
+    if (a.public) {
+      const lines = Object.entries({
+        analysis: "GPT analyses", audio: "Recordings", speech: "AI playbacks", rewrite: "Rewrites"
+      }).map(([key, label]) => {
+        const {used, limit} = a.features[key];
+        return label + "   " + used + " / " + limit;
+      });
+      if (!a.configured) lines.unshift("MiniLM only · Cloud features are offline.");
+      else if (a.shared_limit_reached) lines.unshift("Shared allowance used · MiniLM is available.");
+      lines.push("Daily limits reset at 05:30 IST.");
+      return say(meter, lines.join("\n"));
+    }
     say(meter,[
       `GPT analyses  ${a.analyses} / ${a.analysis_limit} · ${a.analyses_left} left`,
       `All API attempts  ${a.calls} / ${a.daily_limit}`,
@@ -113,6 +130,7 @@ async function usage() {
   }
 }
 function checkCode() {
+  if (publicDemo) return true;
   if (code.value.trim().length >= 12) return true;
   say(meter, "Enter your private access code first.");
   prefs.showModal();
@@ -711,7 +729,7 @@ async function speak(preview) {
   const text = preview || full,
     voice = voiceChoice.value,
     output = preview ? meter : voiceNotice;
-  if (voice !== "device" && code.value.trim().length < 12) {
+  if (!publicDemo && voice !== "device" && code.value.trim().length < 12) {
     if (
       !preview &&
       confirm(

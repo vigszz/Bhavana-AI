@@ -1,6 +1,7 @@
 """Stateless LangChain pipelines. Only aggregate usage is persisted."""
 
 import json
+import logging
 import os
 import re
 import sqlite3
@@ -12,7 +13,6 @@ from typing import Literal
 
 import httpx
 import openai
-import logging
 from dotenv import load_dotenv
 from fastapi import HTTPException
 from langchain_core.output_parsers import PydanticOutputParser, StrOutputParser
@@ -21,11 +21,17 @@ from langchain_core.runnables import RunnableLambda, RunnablePassthrough
 from langchain_openai import ChatOpenAI
 from pydantic import BaseModel, ConfigDict, Field
 
+import limits
+
 load_dotenv(Path(__file__).with_name(".env"), encoding="utf-8-sig")
 DB = Path(__file__).with_name("usage.sqlite3")
 
 
 def authorize(code):
+    if limits.public():
+        if not os.getenv("OPENAI_API_KEY"):
+            raise HTTPException(503, limits.BUSY)
+        return
     expected = os.getenv("BHAVANA_ACCESS_CODE", "")
     if len(expected) < 12 or not os.getenv("OPENAI_API_KEY"):
         raise HTTPException(
@@ -36,6 +42,10 @@ def authorize(code):
 
 
 def meter(kind=None, usage=None):
+    if limits.public():
+        if usage is None:
+            return limits.meter(kind)
+        return
     now = datetime.now(timezone.utc)
     with closing(sqlite3.connect(DB, timeout=5)) as db, db:
         db.execute(
@@ -262,6 +272,8 @@ def generate(prompt):
             "schema": Reading.model_json_schema(),
         },
     }
+    if limits.public():
+        meter("analysis")
     try:
         client = model().bind(response_format=schema)
     except Exception as exc:
@@ -271,7 +283,7 @@ def generate(prompt):
             + type(exc).__name__
             + "). Check .env and installed packages.",
         ) from None
-    key = meter("analysis")
+    key = None if limits.public() else meter("analysis")
     message = client.invoke(prompt)
     if message.usage_metadata:
         meter(usage=(key, message.usage_metadata))
@@ -426,7 +438,10 @@ def request(path, **kwargs):
         return res.content if path == "audio/speech" else res.json()
     except (ValueError, httpx.HTTPError):
         raise HTTPException(
-            502, "Audio service unavailable. Check credits and model access."
+            502,
+            "Audio is temporarily unavailable. Please try again later."
+            if limits.public()
+            else "Audio service unavailable. Check credits and model access.",
         ) from None
 
 
@@ -443,8 +458,9 @@ def transcribe(file):
     audio = file.file.read(2_000_001)
     if not audio or len(audio) > 2_000_000:
         raise HTTPException(413, "Use a non-empty recording up to 2 MB.")
-    import acoustics
     from concurrent.futures import ThreadPoolExecutor
+
+    import acoustics
 
     y = acoustics.decode(audio)
     with ThreadPoolExecutor(1) as pool:

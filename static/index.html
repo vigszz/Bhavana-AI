@@ -1,4 +1,4 @@
-<!doctype html><meta charset="utf-8" /><meta
+<!doctype html><html lang="en" data-public="false"><meta charset="utf-8" /><meta
   name="viewport"
   content="width=device-width, initial-scale=1"
 /><title>Bhavana · A space to reflect</title>
@@ -626,13 +626,13 @@
 </dialog>
 <dialog id="prefs">
   <b>Settings</b
-  ><label
+  ><div id="privateSettings" hidden><label
     >Private access code
     <input type="password" id="code" autocomplete="off" /></label
   ><small
     >Enter your demo code, never your API key. The code stays in this
-    tab.</small
-  >
+    tab.</small></div>
+  <small id="demoHelp" hidden>No sign-in needed. A temporary cookie keeps track of this browser’s allowance. Paid features also share a daily limit. MiniLM remains available for text.</small>
   <label
     >Response language
     <select id="language">
@@ -667,7 +667,7 @@
     provider.</small
   >
   <label><input type="checkbox" id="motion" /> Reduce motion</label>
-  <button onclick="usage()">Check usage</button><small id="meter"></small
+  <button onclick="usage()">Check usage</button><small id="meter" role="status"></small
   ><button class="primary" onclick="prefs.close()">Done</button>
 </dialog>
 <dialog id="hist">
@@ -680,5 +680,5 @@
   <button onclick="clearAll()">Delete all</button
   ><button onclick="hist.close()">Close</button>
 </dialog>
-<script src="/static/app.js"></script>
+<script src="/static/app.js?v=public2"></script>
 <script src="/static/orb.js"></script>

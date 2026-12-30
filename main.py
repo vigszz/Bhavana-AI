@@ -1,19 +1,22 @@
 """Bhavana: serve the homepage while the emotion classifier warms up."""
 
-from local import load as load_classifier, classify
-import re, os
-from typing import Literal
-from fastapi import Header, UploadFile
-import intelligence as ai
+import os
+import re
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import asynccontextmanager
 from pathlib import Path
-from time import perf_counter
+from time import perf_counter, time
+from typing import Literal
 
-from fastapi import FastAPI, HTTPException, Response
-from fastapi.responses import FileResponse, RedirectResponse
+from fastapi import FastAPI, Header, HTTPException, Response, UploadFile
+from fastapi.responses import HTMLResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
+
+import intelligence as ai
+import limits
+from local import classify
+from local import load as load_classifier
 
 BASE_DIR = Path(__file__).resolve().parent
 STATIC = BASE_DIR / "static"
@@ -63,12 +66,48 @@ async def timings(request, call_next):
             return JSONResponse(
                 {"detail": "Upload too large or missing length."}, status_code=413
             )
-    response = await call_next(request)
+    if limits.public():
+        token, host = limits.identify(request)
+        if request.method == "POST" or request.url.path == "/usage":
+            if request.headers.get("sec-fetch-site") == "cross-site":
+                return JSONResponse(
+                    {"detail": "Use Bhavana directly."}, status_code=403
+                )
+            group = (
+                "audio" if request.url.path.rstrip("/") == "/transcribe" else "general"
+            )
+            if not limits.throttle(host, group):
+                return JSONResponse(
+                    {"detail": "Please try again in a minute."}, status_code=429
+                )
+        context = limits.visitor.set((token, host))
+        try:
+            response = await call_next(request)
+        finally:
+            limits.visitor.reset(context)
+        if request.cookies.get(limits.COOKIE) != token and (
+            request.url.path in ("/", "/usage")
+        ):
+            response.set_cookie(
+                limits.COOKIE,
+                token,
+                max_age=86400 - int(time()) % 86400,
+                httponly=True,
+                secure=request.url.scheme == "https" or os.getenv("VERCEL") == "1",
+                samesite="lax",
+            )
+    else:
+        response = await call_next(request)
     response.headers["Server-Timing"] = (
         f"backend;dur={(perf_counter() - start) * 1000:.1f}"
     )
     response.headers["Cache-Control"] = "no-store"
     return response
+
+
+@app.get("/static/index.html", include_in_schema=False)
+def redirect_index():
+    return RedirectResponse("/")
 
 
 if STATIC.is_dir():
@@ -80,7 +119,13 @@ if STATIC.is_dir():
 def homepage():
     index = STATIC / "index.html"
     if index.is_file():
-        return FileResponse(index)
+        page = index.read_text(encoding="utf-8")
+        if limits.public():
+            page = page.replace('data-public="false"', 'data-public="true"').replace(
+                "enter your private code in Settings and select Use GPT",
+                "select Use GPT without signing in",
+            )
+        return HTMLResponse(page)
     return RedirectResponse("/docs")
 
 
@@ -173,7 +218,11 @@ def analyze(payload: Input, x_demo_code: str = Header("")):
                 r.voice_note = ""
             return dict(source="gpt", reading=r, segments=ai.segments(t))
         except HTTPException as exc:
-            notice = exc.detail
+            notice = (
+                limits.BUSY
+                if limits.public() and exc.status_code >= 500
+                else exc.detail
+            )
         except Exception:
             notice = "GPT unavailable."
     b = predict(payload)
@@ -245,5 +294,7 @@ def rewrite(payload: RewriteInput, x_demo_code: str = Header("")):
 
 @app.get("/usage")
 def usage(x_demo_code: str = Header("")):
+    if limits.public():
+        return {**ai.meter(), "configured": bool(os.getenv("OPENAI_API_KEY"))}
     ai.authorize(x_demo_code)
     return ai.meter()

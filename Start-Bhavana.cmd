@@ -7,7 +7,7 @@ if not exist ".venv\Scripts\python.exe" (
 )
 if not exist ".env" (
     copy /-Y .env.example .env
-    echo For GPT and voice enter your key and a separate private code. Save and close Notepad.
+    echo For GPT and voice enter your server API key. Public mode needs no access code. Save and close Notepad.
     echo Leave them blank for free MiniLM only.
     start /wait notepad.exe .env
 )
