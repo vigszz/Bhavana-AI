@@ -1,0 +1,684 @@
+<!doctype html><meta charset="utf-8" /><meta
+  name="viewport"
+  content="width=device-width, initial-scale=1"
+/><title>Bhavana · A space to reflect</title>
+<style>
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    color: #f7f4ff;
+    background:
+      radial-gradient(ellipse at 50% 32%, #211b42, transparent 55%), #090a17;
+    font:
+      16px Arial,
+      sans-serif;
+    min-height: 100vh;
+  }
+  header,
+  nav,
+  button,
+  .row,
+  b {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  header,
+  .row {
+    justify-content: space-between;
+  }
+  header {
+    padding: 24px 5%;
+    position: relative;
+    z-index: 1;
+  }
+  b {
+    font: 30px Georgia;
+    letter-spacing: -1px;
+  }
+  button {
+    cursor: pointer;
+    border: 1px solid #ffffff22;
+    color: #deddf6;
+    background: #ffffff06;
+    border-radius: 32px;
+    font: inherit;
+    font-size: 14px;
+    padding: 12px 18px;
+    justify-content: center;
+  }
+  button:hover {
+    background: #ffffff18;
+  }
+  svg {
+    width: 19px;
+    height: 19px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  b svg {
+    width: 37px;
+    height: 37px;
+    color: #b6a0ff;
+  }
+  canvas {
+    width: 100%;
+    height: 320px;
+    position: absolute;
+    left: 0;
+    top: 60px;
+    pointer-events: none;
+  }
+  main {
+    max-width: 760px;
+    margin: 245px auto 0;
+    text-align: center;
+    padding: 0 20px 36px;
+    position: relative;
+  }
+  h1 {
+    font: normal clamp(36px, 4.6vw, 64px)/1.1 Georgia;
+    letter-spacing: -0.045em;
+    margin: 0;
+  }
+  i {
+    color: #c0b0ff;
+  }
+  p {
+    color: #aaa9c4;
+    line-height: 1.6;
+    margin: 14px 0 30px;
+  }
+  article,
+  dialog {
+    background: linear-gradient(118deg, #201e38ee, #121525ee);
+    border: 1px solid #b7a6fa45;
+    border-radius: 25px;
+    padding: 22px;
+    text-align: left;
+    box-shadow: 0 14px 55px #0003;
+    color: inherit;
+  }
+  textarea {
+    background: none;
+    color: white;
+    border: none;
+    resize: none;
+    width: 100%;
+    height: 87px;
+    font: 17px/1.6 Arial;
+    outline: none;
+  }
+  textarea::placeholder {
+    color: #a4a1b9;
+  }
+  article:focus-within {
+    border-color: #a08ded;
+  }
+  strong {
+    color: #99e1d9;
+    font-size: 13px;
+  }
+  .primary {
+    background: linear-gradient(110deg, #d1c2ff, #ac96fa);
+    color: #1a1234;
+    font-weight: bold;
+    padding: 14px 23px;
+  }
+  .primary:hover {
+    background: #ded2ff;
+  }
+  #examples {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 23px auto 34px;
+    flex-wrap: wrap;
+    align-items: center;
+    color: #aaa9c4;
+    font-size: 13px;
+  }
+  #examples button {
+    padding: 9px 15px;
+    font-size: 13px;
+  }
+  small {
+    color: #9996b4;
+    font-size: 12px;
+  }
+  #answer {
+    font: 22px/1.55 Georgia;
+    color: #f0edff;
+  }
+  dialog {
+    background: #17172e;
+    width: min(420px, 92%);
+  }
+  dialog::backdrop {
+    background: #050413bb;
+  }
+  dialog button {
+    margin: 10px 0;
+  }
+  #chart {
+    margin-top: 16px;
+    padding: 18px;
+    border-top: 1px solid #ffffff22;
+    color: #bdb4e2;
+    line-height: 1.7;
+  }
+  [hidden] {
+    display: none !important;
+  }
+  @media (max-width: 580px) {
+    header {
+      padding: 17px 4%;
+    }
+    nav button {
+      font-size: 0;
+      padding: 11px;
+      gap: 0;
+    }
+    main {
+      margin-top: 218px;
+      padding: 0 14px 25px;
+    }
+    canvas {
+      height: 260px;
+    }
+    article {
+      padding: 16px;
+    }
+    .row button {
+      padding: 12px;
+      font-size: 13px;
+    }
+    #examples {
+      gap: 6px;
+      margin: 18px 0;
+    }
+    #examples span {
+      width: 100%;
+    }
+    p {
+      font-size: 15px;
+    }
+  }
+  body {
+    transition: background-color 1s;
+    overflow-x: hidden;
+  }
+  main {
+    margin-top: 218px;
+  }
+  p {
+    margin-bottom: 17px;
+  }
+  button,
+  select {
+    transition: background 0.3s;
+    cursor: pointer;
+  }
+  button:disabled {
+    opacity: 0.55;
+    cursor: wait;
+  }
+  .opts,
+  .modes,
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 16px;
+  }
+  .opts {
+    border-top: 1px solid #ffffff16;
+    padding-top: 12px;
+    color: #c2bfd9;
+    font-size: 13px;
+    justify-content: space-between;
+  }
+  .modes {
+    justify-content: center;
+    margin: 0 0 17px;
+  }
+  .modes button {
+    font-size: 13px;
+    padding: 10px 14px;
+  }
+  .chosen {
+    border-color: #bbaaff88;
+    background: #b9a3ff20;
+    color: #eeeaff;
+  }
+  input {
+    accent-color: #bca7ff;
+  }
+  #answer {
+    white-space: pre-wrap;
+    animation: enter 0.6s;
+  }
+  #answer.typing:after {
+    content: " ▏";
+    color: var(--accent);
+    animation: blink 0.8s infinite;
+  }
+  #label,
+  summary {
+    color: var(--accent, #b7b5ff);
+  }
+  details {
+    margin: 17px 0;
+    border-top: 1px solid #ffffff21;
+    padding-top: 16px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+  }
+  summary {
+    cursor: pointer;
+  }
+  select,
+  dialog input:not([type="checkbox"]) {
+    max-width: 100%;
+    background: #141529;
+    border: 1px solid #646084;
+    border-radius: 12px;
+    color: white;
+    padding: 10px;
+  }
+  dialog label {
+    display: block;
+    margin: 18px 0;
+  }
+  dialog {
+    line-height: 1.6;
+  }
+  dialog button {
+    display: inline-flex;
+  }
+  #note,
+  small {
+    display: block;
+    line-height: 1.6;
+    color: #b8b5cb;
+  }
+  #note {
+    margin-top: 12px;
+  }
+  #examples {
+    margin-bottom: 14px;
+  }
+  article {
+    overflow-wrap: anywhere;
+  }
+  textarea {
+    height: 72px;
+  }
+  button:hover {
+    border-color: #cbb9ff;
+  }
+  #chart {
+    padding: 0;
+    border: 0;
+  }
+  #chart svg,
+  .graph {
+    width: 100%;
+    height: 100px;
+    stroke: var(--accent, #9e9aff);
+  }
+  mark {
+    background: #64528a;
+    color: white;
+  }
+  #clipInfo {
+    line-height: 1.5;
+    font-size: 14px;
+  }
+  #clipInfo:empty {
+    display: none;
+  }
+  #quote {
+    margin: 16px 0;
+    border-left: 2px solid var(--accent);
+    padding-left: 13px;
+  }
+  #answer {
+    font-family: Georgia, serif;
+  }
+  #result {
+    animation: enter 0.6s;
+  }
+  #sky {
+    transition: filter 1.3s;
+  }
+  #hist button {
+    overflow-wrap: anywhere;
+  }
+  #answer,
+  #voiceStats {
+    line-height: 1.55;
+  }
+  #voiceStats {
+    font-size: 14px;
+    color: #c9c5e3;
+  }
+  @keyframes enter {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+  }
+  @keyframes blink {
+    50% {
+      opacity: 0.1;
+    }
+  }
+  @media (max-width: 580px) {
+    .modes button {
+      font-size: 12px;
+      padding: 9px 8px;
+    }
+    .modes {
+      gap: 4px;
+    }
+    main {
+      margin-top: 196px;
+    }
+    button {
+      padding: 11px;
+    }
+    h1 {
+      font-size: 35px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+  .signature {margin:26px auto 0;color:#aaa7c6;font:13px Arial,sans-serif}
+  .signature strong {color:#d6cbff;font-weight:500}
+  .signature button {display:inline-flex;font-size:13px;padding:5px 10px;margin-left:6px}
+  #guide {width:min(595px,92vw);max-height:88dvh;padding:clamp(18px,4vw,32px);background:radial-gradient(ellipse at top left,#292347,transparent 55%),#131428}
+  #guide h2 {font:normal 34px Georgia;margin:12px 0}
+  #guide h3 {font-size:16px;margin:0;color:#f2edff}
+  #guide p {margin:4px 0 0;font-size:14px;color:#c1c1d7}
+  #guide ol {list-style:none;counter-reset:steps;padding:0}
+  #guide li {counter-increment:steps;position:relative;padding:14px 0 14px 46px;border-top:1px solid #ffffff17}
+  #guide li:before {content:"0" counter(steps);position:absolute;left:0;top:16px;color:#a9e4dd;font:14px monospace}
+  #guide .row button {margin:0;padding:9px 14px}
+  #guide .row small {letter-spacing:.15em;color:#bdb1ff}
+  #guide .primary {width:100%;margin:16px 0 0}
+  @media(max-width:550px){.signature button{display:flex;margin:10px auto 0}header nav{gap:5px}header nav button{padding:9px}}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(138px,100%),1fr));gap:9px;margin:18px 0 10px}
+.metric{border:1px solid #ffffff16;background:linear-gradient(135deg,#ffffff09,#ffffff02);border-radius:15px;padding:13px;min-width:0}
+.metric span,.ticks,.axis{font-size:12px;color:#c0bbd5}
+.metric>div:first-of-type{font-size:16px;line-height:1.4;color:#f3f1ff;margin-top:4px;font-weight:500}
+.metric>div:first-of-type:first-letter{text-transform:uppercase}
+#analysis .metric:first-child{background:color-mix(in srgb,var(--accent) 10%,transparent);border-color:color-mix(in srgb,var(--accent) 40%,transparent)}
+#analysis .metric:nth-child(2){grid-column:span 2}
+.gauge{height:4px;margin-top:9px;background:linear-gradient(90deg,var(--accent) var(--fill),#ffffff16 var(--fill));border-radius:6px;transform-origin:left;animation:grow .65s ease}
+@keyframes grow{from{transform:scaleX(.02)}to{transform:scaleX(1)}}
+.gloss{line-height:1.55;margin:12px 0;color:#b9b5d1}
+.reason{color:#e4e2f3;margin:18px 0;line-height:1.55}
+.plot{display:grid;grid-template-columns:38px minmax(0,1fr);gap:9px;margin:18px 0;padding:16px 20px 12px 8px;background:#08091b59;border-radius:16px;color:var(--accent,#9ce0d0)}
+.plothead{grid-column:1/-1;display:flex;justify-content:space-between;flex-wrap:wrap;padding:0 0 10px 8px;gap:6px}
+.plothead h3{font-size:14px;color:#efecff;margin:0}
+.reading{font-size:13px;font-variant-numeric:tabular-nums}
+.axis,.ticks{display:flex;justify-content:space-between;line-height:1}
+.axis{flex-direction:column;text-align:right;margin:-5px 0}
+.ticks{grid-column:2;margin-top:4px}
+.trace{position:relative;cursor:crosshair;height:125px;background:linear-gradient(#ffffff12 1px,transparent 1px) 0 0/100% 50%;border-bottom:1px solid #ffffff25;touch-action:pan-y}
+.plot .trace svg,#chart .trace svg{width:100%;height:100%;stroke:currentColor;stroke-width:2;overflow:visible;display:block}
+.cursor{height:100%;width:1px;background:currentColor;position:absolute;top:0;pointer-events:none}
+.dot{position:absolute;width:9px;height:9px;transform:translate(-50%,-50%);background:currentColor;border-radius:50%;pointer-events:none}
+.cursor .dot{box-shadow:0 0 0 5px #ffffff26}
+#meter{white-space:pre-line}
+#quote:empty{display:none}
+@media(max-width:520px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.metric{padding:10px}.metric>div:first-of-type{font-size:14px}.plothead{flex-direction:column}#analysis .metric:nth-child(2){grid-column:auto}}
+#localNotice {color:#ded6ff;background:#bcb0ff10;border:1px solid #c3b6ff30;border-radius:14px;margin:0 auto 15px;padding:12px 16px;font-size:14px;line-height:1.5}
+#play,#play:hover {background:#ccbdff;color:#18112e;border-color:#d8cfff}
+#play:disabled {opacity:1;background:#383050;color:#f3efff;border-color:#948aaa;cursor:default}
+.scoreRow{display:grid;grid-template-columns:5.2em minmax(0,1fr) 4.4em;align-items:center;gap:10px;font-size:14px;margin:13px 0;color:#e1def4;text-transform:capitalize}
+.scoreRow span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.scoreTrack,.scoreFill{height:8px;border-radius:8px;background:#ffffff14}
+.scoreFill{background:linear-gradient(90deg,#9482ef,#ace5e0);transform-origin:left;animation:grow .5s ease}
+@media(prefers-reduced-motion:reduce){.scoreFill{animation:none}}
+</style>
+<header>
+  <b
+    ><svg viewBox="0 0 40 40">
+      <g transform="translate(20 20)">
+        <ellipse rx="9" ry="18" />
+        <ellipse rx="9" ry="18" transform="rotate(60)" />
+        <ellipse rx="9" ry="18" transform="rotate(120)" />
+      </g></svg
+    >Bhavana</b
+  >
+  <nav>
+    <button aria-label="How it works" title="How it works" onclick="document.getElementById('guide').showModal()"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.3"/></svg>How it works</button>
+    <button aria-label="History" onclick="historyView()">
+      <svg viewBox="0 0 24 24">
+        <path d="M3 5v5h5M3 10a9 9 0 1 1 1 7M12 7v6l4 2" /></svg
+      >History</button
+    ><button aria-label="Settings" onclick="prefs.showModal()">
+      <svg viewBox="0 0 24 24">
+        <path d="M3 7h6m4 0h8M3 17h10m4 0h4" />
+        <circle cx="11" cy="7" r="2" />
+        <circle cx="15" cy="17" r="2" /></svg
+      >Settings
+    </button>
+  </nav>
+</header>
+<canvas aria-hidden="true" id="sky"></canvas>
+<main>
+  <section id="home">
+    <h1>How are you <i>feeling</i> today?</h1>
+    <p>Take your time. You can write or speak freely.</p>
+    <div class="modes" id="modes">
+      <button class="chosen" data-mode="listen">Just listen</button
+      ><button data-mode="understand">Help me understand</button
+      ><button data-mode="forward">Help me move forward</button>
+    </div>
+    <article>
+      <textarea
+        id="words"
+        aria-label="Your thoughts"
+        placeholder="What’s on your mind?"
+        maxlength="2000"
+      ></textarea>
+      <div class="row">
+        <button id="mic" onclick="recordAudio()">
+          <svg viewBox="0 0 24 24" style="color: #a6eae0">
+            <rect x="9" y="2" width="6" height="13" rx="3" />
+            <path d="M5 11a7 7 0 0 0 14 0M12 18v4" /></svg
+          ><span id="recLabel">Record voice</span></button
+        ><button class="primary" id="submitBtn" onclick="reflect()">
+          Reflect with me <span>→</span>
+        </button>
+      </div>
+      <div class="opts">
+        <label
+          ><input
+            type="checkbox"
+            id="cloud"
+            style="width: 16px; height: 16px; vertical-align: middle"
+          />
+          Use GPT for a thoughtful response · sends text and voice metrics to
+          OpenAI</label
+        ><button id="cancelRec" hidden onclick="cancelRecording()">
+          Discard
+        </button>
+      </div>
+      <div id="clipInfo"></div>
+    </article>
+    <div id="examples">
+      <span>Try an example</span
+      ><button onclick="pick(0)">Feeling left behind</button
+      ><button onclick="pick(1)">A small win</button
+      ><button onclick="pick(2)">A rough day</button>
+    </div>
+  </section>
+  <section id="result" hidden>
+    <h1 id="heading">A moment <i>for you</i></h1>
+    <p id="sourceName"></p><div id="localNotice" role="status" hidden></div>
+    <article>
+      <strong id="label"></strong>
+      <div id="answer" aria-live="off" style="margin: 16px 0 24px"></div>
+      <div class="actions">
+        <button id="skip" onclick="finish()">Show full response</button
+        ><button class="primary" id="play" onclick="speak()">▷ Listen</button
+        ><button id="pauseBtn" hidden onclick="pauseVoice()">Pause</button
+        ><button id="stopBtn" hidden onclick="stopVoice()">Stop</button>
+      </div>
+      <small id="voiceNotice"></small>
+      <details id="more">
+        <summary>Explore your emotions</summary>
+        <div id="analysis"></div>
+        <div id="chart"></div>
+        <div class="actions" id="moments"></div>
+        <div id="quote"></div>
+        <small id="why"></small>
+      </details>
+      <details id="voicePanel">
+        <summary>Voice insights</summary>
+        <div id="voiceStats"></div>
+      </details>
+      <details id="rewritePanel">
+        <summary>Find another way to say it</summary>
+        <div class="actions">
+          <select id="tone" aria-label="Rewrite tone">
+            <option>calm</option>
+            <option>assertive</option>
+            <option>professional</option>
+            <option>polite</option>
+            <option>empathetic</option>
+            <option>friendly</option>
+            <option>positive</option>
+            <option>diplomatic</option>
+            <option>concise</option></select
+          ><button id="rewriteBtn" onclick="rewriteText()">
+            Rewrite with OpenAI
+          </button>
+        </div>
+        <p id="rewritten"></p>
+      </details>
+      <details id="feedback">
+        <summary>Does this feel accurate?</summary>
+        <div class="actions">
+          <select id="fit" aria-label="Rating">
+            <option>Yes</option>
+            <option>Partially</option>
+            <option>No</option></select
+          ><input
+            style="
+              color: white;
+              background: #17172e;
+              border: 1px solid #77749b;
+              padding: 10px;
+              border-radius: 12px;
+              max-width: 100%;
+            "
+            id="correction"
+            maxlength="80"
+            placeholder="Your own label (optional)"
+            aria-label="Correction"
+          /><button onclick="correct()">Apply locally</button>
+        </div>
+        <small id="applied"></small>
+      </details>
+      <div class="actions">
+        <button onclick="copyReport()">Copy</button
+        ><button onclick="download()">Export PNG</button
+        ><button onclick="saveEntry()">Save on device</button>
+      </div>
+    </article>
+    <button style="margin: 20px auto" onclick="reset()">
+      ← New reflection
+    </button>
+  </section>
+  <small id="note" role="status"></small>
+  <footer class="signature">Designed &amp; built by <strong>Vighnesh Sarmalkar</strong>
+    <button onclick="document.getElementById('guide').showModal()">How it works ↗</button>
+  </footer>
+</main>
+<dialog id="guide" aria-labelledby="guideTitle">
+  <div class="row"><small>Bhavana 2.0</small><button onclick="this.closest('dialog').close()">Close ×</button></div>
+  <h2 id="guideTitle">How Bhavana works</h2>
+  <p>Designed and built by Vighnesh Sarmalkar</p>
+  <ol>
+    <li><h3>Choose what you need</h3><p>With GPT enabled, choose Just listen for acknowledgement, Help me understand to explore what you feel, or Help me move forward for a practical next step.</p></li>
+    <li><h3>Write or record</h3><p>Type a thought or record up to 30 seconds. Stop &amp; send or the time limit sends audio to OpenAI for transcription. Discard cancels before upload. Check the transcript before continuing.</p></li>
+    <li><h3>See how your words are interpreted</h3><p>Local MiniLM estimates one of six emotions. For a personalised reflection, enter your private code in Settings and select Use GPT. Bhavana then sends your text and available voice measurements to OpenAI. GPT considers 24 emotions, plus neutral and uncertain. If GPT is unavailable, MiniLM takes over.</p></li>
+    <li><h3>Explore the evidence</h3><p>Open Explore your emotions to see the available detail. In GPT mode, select a moment to read the supporting words. Voice insights can show pitch, energy and pauses. Only you can say whether the interpretation fits.</p></li>
+    <li><h3>Decide what to keep</h3><p>Listen can send the reply to OpenAI for AI playback. You can switch to a browser voice in Settings. Reflections appear in History only when you save them on this device.</p></li>
+  </ol>
+  <details><summary>Behind the scenes</summary><p>FastAPI handles requests. LangChain and Pydantic structure the GPT response. Bhavana checks each highlighted excerpt against the original passage. Librosa and Praat-Parselmouth measure sound locally. The fine-tuned multilingual MiniLM runs on the CPU with ONNX Runtime.</p></details>
+  <button class="primary" onclick="this.closest('dialog').close()">Back to Bhavana</button>
+</dialog>
+<dialog id="prefs">
+  <b>Settings</b
+  ><label
+    >Private access code
+    <input type="password" id="code" autocomplete="off" /></label
+  ><small
+    >Enter your demo code, never your API key. The code stays in this
+    tab.</small
+  >
+  <label
+    >Response language
+    <select id="language">
+      <option>auto</option>
+      <option>English</option>
+      <option>Hindi</option>
+      <option>Marathi</option>
+      <option>Hinglish</option>
+    </select></label
+  >
+  <label
+    >Playback
+    <select id="voiceChoice">
+      <option value="marin">Marin · OpenAI</option>
+      <option value="cedar">Cedar · OpenAI</option>
+      <option value="device">Browser voice</option>
+    </select></label
+  >
+  <label
+    >Speed
+    <select id="speed">
+      <option>1</option>
+      <option>0.85</option>
+      <option>1.15</option>
+      <option>1.3</option>
+    </select></label
+  >
+  <button onclick="previewVoice()">Preview voice</button
+  ><button onclick="stopVoice()">Stop</button
+  ><small
+    >AI voice sends playback text to OpenAI. Browser voices may use your device
+    provider.</small
+  >
+  <label><input type="checkbox" id="motion" /> Reduce motion</label>
+  <button onclick="usage()">Check usage</button><small id="meter"></small
+  ><button class="primary" onclick="prefs.close()">Done</button>
+</dialog>
+<dialog id="hist">
+  <b>Saved reflections</b>
+  <p>
+    Only entries you save are kept in this browser. Anyone using this browser
+    profile can see them.
+  </p>
+  <div id="items"></div>
+  <button onclick="clearAll()">Delete all</button
+  ><button onclick="hist.close()">Close</button>
+</dialog>
+<script src="/static/app.js"></script>
+<script src="/static/orb.js"></script>

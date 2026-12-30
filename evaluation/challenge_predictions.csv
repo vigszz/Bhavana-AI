@@ -1,0 +1,351 @@
+id,category,language,primary,secondary,text,bigru,tuned_minilm
+1,basic,en,joy,,I finally got the job!,anger,joy
+2,basic,en,joy,,I can't stop smiling today.,joy,joy
+3,basic,en,joy,,We won our first game!,joy,joy
+4,basic,en,joy,,I feel so happy at home.,joy,joy
+5,basic,en,joy,,I'm thrilled about tomorrow.,joy,joy
+6,basic,en,joy,,What a wonderful afternoon.,joy,joy
+7,basic,en,joy,,I laughed until I cried.,fear,sadness
+8,basic,en,joy,,That made my day.,sadness,joy
+9,basic,en,joy,,I feel so cheerful.,joy,joy
+10,basic,en,joy,,This is the best news ever.,love,joy
+11,basic,en,joy,,I'm delighted with my results.,joy,joy
+12,basic,en,joy,,I passed on my first try!,sadness,fear
+13,basic,en,joy,,I feel amazing after my run.,surprise,surprise
+14,basic,en,joy,,Today was pure bliss.,fear,joy
+15,basic,en,joy,,My team made me so proud.,joy,joy
+16,basic,en,joy,,I love how happy this makes me.,joy,joy
+17,basic,en,joy,,I'm over the moon.,fear,joy
+18,basic,en,joy,,"The holidays are finally here, yay!",joy,joy
+19,basic,en,joy,,I had such a fun weekend.,joy,joy
+20,basic,en,joy,,I feel like dancing!,sadness,joy
+21,basic,en,anger,,I am furious.,anger,anger
+22,basic,en,anger,,Stop taking my things!,sadness,anger
+23,basic,en,anger,,This delay is infuriating.,sadness,anger
+24,basic,en,anger,,I hate being lied to.,anger,anger
+25,basic,en,anger,,I'm fed up with excuses.,joy,sadness
+26,basic,en,anger,,How dare you blame me!,sadness,anger
+27,basic,en,anger,,That was so unfair!,sadness,anger
+28,basic,en,anger,,I'm annoyed by the noise.,anger,anger
+29,basic,en,anger,,He broke my trust and I'm livid.,sadness,anger
+30,basic,en,anger,,I'm so frustrated right now.,anger,anger
+31,basic,en,anger,,I am angry about the bill.,anger,anger
+32,basic,en,anger,,It makes my blood boil.,sadness,anger
+33,basic,en,anger,,That comment really irritated me.,anger,anger
+34,basic,en,anger,,Enough with the interruptions!,fear,joy
+35,basic,en,anger,,I'm sick of waiting.,fear,sadness
+36,basic,en,anger,,You ruined it again!,love,sadness
+37,basic,en,anger,,I resent being ignored.,sadness,sadness
+38,basic,en,anger,,I can't stand this mess.,fear,sadness
+39,basic,en,anger,,That was incredibly rude!,anger,anger
+40,basic,en,anger,,I lost my temper.,anger,anger
+41,basic,en,sadness,,I miss my old friends.,anger,sadness
+42,basic,en,sadness,,I feel empty today.,sadness,sadness
+43,basic,en,sadness,,I cried after the goodbye.,fear,sadness
+44,basic,en,sadness,,I'm disappointed in myself.,sadness,sadness
+45,basic,en,sadness,,My heart aches.,sadness,sadness
+46,basic,en,sadness,,I feel so lonely.,sadness,sadness
+47,basic,en,sadness,,I wish she were still here.,anger,sadness
+48,basic,en,sadness,,I lost my dog today.,sadness,sadness
+49,basic,en,sadness,,I feel miserable.,sadness,sadness
+50,basic,en,sadness,,I'm sad about the move.,sadness,sadness
+51,basic,en,sadness,,Nobody came to my party.,anger,sadness
+52,basic,en,sadness,,I really miss home.,joy,sadness
+53,basic,en,sadness,,That ending broke my heart.,sadness,sadness
+54,basic,en,sadness,,I feel left out.,joy,sadness
+55,basic,en,sadness,,I can't shake this sadness.,fear,sadness
+56,basic,en,sadness,,I was rejected again and it hurts.,sadness,sadness
+57,basic,en,sadness,,I'm down today.,sadness,sadness
+58,basic,en,sadness,,It hurts to see them leave.,surprise,sadness
+59,basic,en,sadness,,The house feels painfully quiet.,fear,sadness
+60,basic,en,sadness,,I feel defeated.,sadness,sadness
+61,basic,en,fear,,I'm scared of heights.,fear,fear
+62,basic,en,fear,,I dread the interview.,joy,fear
+63,basic,en,fear,,I'm worried about the results.,fear,fear
+64,basic,en,fear,,That sound terrified me.,fear,fear
+65,basic,en,fear,,I feel anxious today.,fear,fear
+66,basic,en,fear,,I'm afraid of failing.,fear,fear
+67,basic,en,fear,,I panicked on the train.,anger,fear
+68,basic,en,fear,,I'm nervous about my presentation.,fear,fear
+69,basic,en,fear,,The dark hallway scares me.,fear,fear
+70,basic,en,fear,,I'm terrified of spiders.,fear,fear
+71,basic,en,fear,,I fear losing my job.,sadness,fear
+72,basic,en,fear,,My hands shake before exams.,anger,fear
+73,basic,en,fear,,I worry about my family.,sadness,fear
+74,basic,en,fear,,I'm afraid to open that email.,fear,fear
+75,basic,en,fear,,That nightmare frightened me.,fear,fear
+76,basic,en,fear,,I'm scared to travel alone.,fear,fear
+77,basic,en,fear,,I feel unsafe here.,sadness,fear
+78,basic,en,fear,,This uncertainty makes me anxious.,fear,fear
+79,basic,en,fear,,I'm worried I made a mistake.,fear,fear
+80,basic,en,fear,,I dread tomorrow.,sadness,fear
+81,basic,en,love,,I adore my sister.,anger,love
+82,basic,en,love,,You mean the world to me.,anger,anger
+83,basic,en,love,,I cherish our friendship.,joy,love
+84,basic,en,love,,I'm in love with him.,love,love
+85,basic,en,love,,I love my family.,love,love
+86,basic,en,love,,I care deeply about you.,love,love
+87,basic,en,love,,My heart belongs to her.,love,love
+88,basic,en,love,,I treasure every moment with you.,anger,love
+89,basic,en,love,,I feel so loved.,love,love
+90,basic,en,love,,You're my favourite person.,anger,love
+91,basic,en,love,,I love holding your hand.,love,love
+92,basic,en,love,,I adore the way you smile.,joy,love
+93,basic,en,love,,I have a crush on you.,love,love
+94,basic,en,love,,You have my whole heart.,sadness,love
+95,basic,en,love,,My love for them keeps growing.,love,love
+96,basic,en,love,,I feel close to you.,love,love
+97,basic,en,love,,I love my little puppy.,love,love
+98,basic,en,love,,I have so much affection for her.,love,love
+99,basic,en,love,,You are precious to me.,joy,joy
+100,basic,en,love,,I love you more every day.,love,love
+101,basic,en,surprise,,I didn't see that coming!,fear,surprise
+102,basic,en,surprise,,I am stunned.,surprise,surprise
+103,basic,en,surprise,,What a surprise!,surprise,surprise
+104,basic,en,surprise,,I never expected this.,joy,surprise
+105,basic,en,surprise,,"Wait, you built that yourself?!",sadness,joy
+106,basic,en,surprise,,I am amazed by the news.,surprise,surprise
+107,basic,en,surprise,,You have a twin?!,fear,love
+108,basic,en,surprise,,I was taken aback.,fear,surprise
+109,basic,en,surprise,,That twist shocked me.,surprise,surprise
+110,basic,en,surprise,,I can't believe my eyes!,anger,surprise
+111,basic,en,surprise,,He appeared out of nowhere!,sadness,anger
+112,basic,en,surprise,,That caught me off guard.,joy,surprise
+113,basic,en,surprise,,I was astonished by the result.,surprise,surprise
+114,basic,en,surprise,,How is that even possible?!,sadness,joy
+115,basic,en,surprise,,I'm speechless at this discovery.,sadness,surprise
+116,basic,en,surprise,,I had no idea you could sing!,love,surprise
+117,basic,en,surprise,,What an unexpected ending!,fear,surprise
+118,basic,en,surprise,,She surprised me today.,surprise,surprise
+119,basic,en,surprise,,My jaw dropped.,surprise,surprise
+120,basic,en,surprise,,You won twice in a row?!,sadness,joy
+121,sarcasm,en,anger,,"Great, another cancelled train.",anger,sadness
+122,sarcasm,en,anger,,"Lovely, the wifi died again.",love,sadness
+123,sarcasm,en,anger,,"Fantastic, a third deadline today.",joy,joy
+124,sarcasm,en,anger,,"Just what I needed, a parking fine.",joy,joy
+125,sarcasm,en,anger,,"Brilliant, you deleted my work.",sadness,joy
+126,sarcasm,en,anger,,"Oh perfect, the lift is broken again.",joy,sadness
+127,sarcasm,en,anger,,Thanks for leaving all the dishes for me.,sadness,joy
+128,sarcasm,en,anger,,"Amazing service, only two hours late.",surprise,surprise
+129,sarcasm,en,anger,,"Wonderful, they lost my bag.",joy,sadness
+130,sarcasm,en,anger,,I just love being interrupted.,joy,fear
+131,sarcasm,en,anger,,What a joy to spend Sunday in traffic.,joy,joy
+132,sarcasm,en,anger,,So helpful of you to ignore my calls.,fear,anger
+133,sarcasm,en,anger,,"Excellent, the printer jammed again.",anger,joy
+134,sarcasm,en,anger,,"Lucky me, another unpaid shift.",joy,joy
+135,sarcasm,en,anger,,"Cool, my order disappeared.",joy,sadness
+136,sarcasm,en,anger,,How thoughtful to wake me at five.,joy,joy
+137,sarcasm,en,anger,,"Best day ever, my phone broke.",sadness,sadness
+138,sarcasm,en,anger,,Great timing for a power cut.,sadness,joy
+139,sarcasm,en,anger,,Nothing beats a meeting that could be an email.,anger,anger
+140,sarcasm,en,anger,,Delighted to be charged twice.,joy,joy
+141,sarcasm,en,anger,,Love that my umbrella broke in the rain.,sadness,sadness
+142,sarcasm,en,anger,,"Wow, another app crash, how exciting.",joy,joy
+143,sarcasm,en,anger,,"Beautiful, someone blocked my driveway.",joy,fear
+144,sarcasm,en,anger,,"How generous, a one rupee refund.",love,joy
+145,sarcasm,en,anger,,"Awesome, the link expired immediately.",fear,sadness
+146,sarcasm,en,anger,,So glad I queued for a closed counter.,joy,joy
+147,sarcasm,en,anger,,Thrilled to find my lunch missing.,joy,sadness
+148,sarcasm,en,anger,,Of course the bus left early. Perfect.,joy,joy
+149,sarcasm,en,anger,,Thanks for the warning after it happened.,anger,fear
+150,sarcasm,en,anger,,"A masterpiece of planning, no chairs for anyone.",sadness,joy
+151,sarcasm,en,anger,,"Nice, a surprise exam on my birthday.",surprise,joy
+152,sarcasm,en,anger,,I adore repeating the same bug report.,anger,love
+153,sarcasm,en,anger,,"Excellent teamwork, I did it all myself.",joy,joy
+154,sarcasm,en,anger,,"What a treat, cold coffee again.",anger,anger
+155,sarcasm,en,anger,,"Oh good, there goes my weekend.",joy,joy
+156,sarcasm,en,anger,,I live for pointless paperwork.,sadness,sadness
+157,sarcasm,en,anger,,"Bravo, you shared the wrong file again.",anger,anger
+158,sarcasm,en,anger,,"Superb, my seat was sold twice.",fear,joy
+159,sarcasm,en,anger,,"Yay, more spam in my inbox.",anger,anger
+160,sarcasm,en,anger,,"Such fast delivery, only a month late.",joy,joy
+161,mixed,en,joy,fear,I'm thrilled to start but a little scared.,fear,joy
+162,mixed,en,joy,fear,The new job excites me despite my nerves.,anger,joy
+163,mixed,en,joy,fear,I'm happy about moving and anxious about rent.,joy,joy
+164,mixed,en,joy,fear,I'm delighted I won but worried about the speech.,joy,fear
+165,mixed,en,joy,fear,I can't wait to travel though flying scares me.,fear,fear
+166,mixed,en,joy,fear,I'm excited for college and nervous about roommates.,fear,joy
+167,mixed,en,joy,fear,I'm proud of my promotion but worried about leading.,joy,fear
+168,mixed,en,joy,fear,I'm thrilled about tomorrow despite the butterflies.,joy,joy
+169,mixed,en,joy,fear,I feel happy and a bit scared about graduating.,fear,joy
+170,mixed,en,joy,fear,I'm excited for the race but afraid of injury.,joy,fear
+171,mixed,en,sadness,love,I miss you because I love you so much.,love,love
+172,mixed,en,sadness,love,I cherish our friendship and feel sad you're leaving.,sadness,sadness
+173,mixed,en,sadness,love,I adore my dog and ache for him.,love,love
+174,mixed,en,sadness,love,I love my family and miss them terribly.,anger,love
+175,mixed,en,sadness,love,My heart hurts remembering our beautiful years together.,joy,joy
+176,mixed,en,sadness,love,I miss her hugs and still adore her.,love,love
+177,mixed,en,sadness,love,I love my hometown and feel sad being away.,sadness,sadness
+178,mixed,en,sadness,love,Saying goodbye hurts because I care so deeply.,love,love
+179,mixed,en,sadness,love,I'm heartbroken and still in love.,sadness,sadness
+180,mixed,en,sadness,love,I feel lonely without my beloved sister.,sadness,sadness
+181,mixed,en,anger,sadness,I'm furious and hurt by your lie.,anger,anger
+182,mixed,en,anger,sadness,I'm angry you forgot my birthday and deeply disappointed.,anger,anger
+183,mixed,en,anger,sadness,I'm mad about the cancellation and sad to miss it.,anger,anger
+184,mixed,en,anger,sadness,That insult hurt and I'm still furious.,anger,anger
+185,mixed,en,anger,sadness,I'm frustrated and feeling defeated.,sadness,sadness
+186,mixed,en,anger,sadness,I hate that they left me out and it hurts.,anger,sadness
+187,mixed,en,anger,sadness,I feel angry and a little heartbroken.,anger,anger
+188,mixed,en,anger,sadness,I am livid at the loss and sad for the team.,anger,anger
+189,mixed,en,anger,sadness,I'm irritated by the silence and feel abandoned.,anger,sadness
+190,mixed,en,anger,sadness,I'm angry with myself and disappointed too.,anger,anger
+191,mixed,en,surprise,joy,"I can't believe I won, I'm thrilled!",joy,joy
+192,mixed,en,surprise,joy,I'm stunned and delighted by the offer.,surprise,surprise
+193,mixed,en,surprise,joy,What a lovely unexpected gift!,love,love
+194,mixed,en,surprise,joy,"I'm amazed we passed, so happy!",surprise,surprise
+195,mixed,en,surprise,joy,I never expected this wonderful news!,joy,joy
+196,mixed,en,surprise,joy,I'm shocked and thrilled to be picked.,surprise,surprise
+197,mixed,en,surprise,joy,What a happy surprise seeing you here!,surprise,joy
+198,mixed,en,surprise,joy,"I can't believe it, my dream came true!",anger,joy
+199,mixed,en,surprise,joy,The sudden applause amazed me and made me smile.,surprise,surprise
+200,mixed,en,surprise,joy,I'm astonished by our win and so proud.,surprise,surprise
+201,negation,en,joy,,"I'm not sad anymore, I'm happy.",joy,joy
+202,negation,en,joy,,"I wasn't angry, just very excited.",joy,joy
+203,negation,en,joy,,"I'm not scared, I'm thrilled.",fear,joy
+204,negation,en,joy,,"I didn't lose, I won!",sadness,joy
+205,negation,en,joy,,"I am anything but miserable today, I'm delighted.",sadness,joy
+206,negation,en,joy,,"I'm no longer worried, I feel great.",love,joy
+207,negation,en,joy,,I can't stop smiling.,joy,joy
+208,negation,en,joy,,"I'm not upset at all, I'm proud.",joy,joy
+209,negation,en,joy,,I never felt happier.,anger,joy
+210,negation,en,joy,,"I'm not disappointed, this is wonderful.",joy,joy
+211,negation,en,anger,,"I'm not happy, I'm furious.",anger,anger
+212,negation,en,anger,,"I'm not joking, this really annoys me.",anger,anger
+213,negation,en,anger,,"I don't find that funny, it's insulting.",surprise,anger
+214,negation,en,anger,,"I'm not sad, I'm angry.",anger,anger
+215,negation,en,anger,,"I'm not afraid of you, I'm mad at you.",anger,anger
+216,negation,en,anger,,"I'm anything but calm, I'm livid.",joy,joy
+217,negation,en,anger,,"I'm not excited about another delay, I'm fed up.",joy,sadness
+218,negation,en,anger,,I can't pretend this doesn't irritate me.,anger,anger
+219,negation,en,anger,,"I'm not delighted, I'm frustrated.",joy,anger
+220,negation,en,anger,,"I don't love being lied to, I'm furious.",anger,anger
+221,negation,en,sadness,,"I'm not okay, I miss home.",joy,sadness
+222,negation,en,sadness,,"I'm not angry, just hurt.",sadness,sadness
+223,negation,en,sadness,,"I'm not over it, I still cry.",anger,sadness
+224,negation,en,sadness,,"I can't feel happy, I'm grieving.",joy,joy
+225,negation,en,sadness,,"I'm not excited, I'm disappointed.",joy,sadness
+226,negation,en,sadness,,"It's not fear, it's loneliness.",love,sadness
+227,negation,en,sadness,,No one remembered and I feel sad.,sadness,sadness
+228,negation,en,sadness,,I didn't get selected and it hurts.,anger,sadness
+229,negation,en,sadness,,"I'm not smiling, I'm holding back tears.",joy,sadness
+230,negation,en,sadness,,"I'm not fine, I feel empty.",sadness,sadness
+231,context,en,anger,,"I ordered my favourite pizza, and I've been waiting for an hour. Now they're telling me the order has been cancelled. Seriously?",anger,anger
+232,context,en,anger,,I trusted him. He took credit for my work. How dare he!,sadness,joy
+233,context,en,anger,,I enjoyed the concert until they charged me twice. I'm furious.,anger,anger
+234,context,en,anger,,She said she was happy. I'm still angry.,joy,anger
+235,context,en,anger,,The plan sounded great until they dumped it on me. I'm fed up.,joy,sadness
+236,context,en,anger,,I won the game but they changed the rules afterwards. Ridiculous!,anger,anger
+237,context,en,anger,,He laughed. I found it insulting.,anger,anger
+238,context,en,anger,,I thought the wait was over. Another hour? Seriously?,anger,fear
+239,context,en,anger,,I used to love this place. The service now infuriates me.,anger,anger
+240,context,en,anger,,I waited patiently. They served everyone else first. Unacceptable.,fear,anger
+241,context,en,joy,,I was nervous. Then I passed and felt ecstatic.,joy,joy
+242,context,en,joy,,I feared the worst until they announced our win. I'm delighted.,joy,joy
+243,context,en,joy,,I cried yesterday. Today I feel cheerful.,fear,joy
+244,context,en,joy,,She was angry but I'm thrilled.,anger,joy
+245,context,en,joy,,I lost last week and won today. I'm so happy.,joy,joy
+246,context,en,joy,,I worried about the trip but had a wonderful time.,joy,joy
+247,context,en,joy,,I expected a disaster. It turned out beautifully!,anger,joy
+248,context,en,joy,,My friend felt sad. My own results made me smile.,joy,sadness
+249,context,en,joy,,I was frustrated all morning. Now I'm celebrating.,anger,joy
+250,context,en,joy,,They said I couldn't do it. I did it and I'm proud.,joy,joy
+251,context,en,fear,,I celebrated my selection. Now I'm terrified of starting.,fear,fear
+252,context,en,fear,,He says it's safe. I'm still scared.,fear,fear
+253,context,en,fear,,I was excited until I saw the height. Now I'm panicking.,joy,fear
+254,context,en,fear,,Everyone is laughing but I feel unsafe.,joy,fear
+255,context,en,fear,,I smiled for the photo. Inside I was nervous.,fear,fear
+256,context,en,fear,,We won the round. I dread the final.,joy,fear
+257,context,en,fear,,She was calm. I was shaking with fear.,joy,joy
+258,context,en,fear,,I love travelling but I'm terrified of this flight.,fear,fear
+259,context,en,fear,,The offer looks great. I worry it might be fake.,sadness,joy
+260,context,en,fear,,They cheered. I was scared to step on stage.,fear,fear
+261,context,en,sadness,,I was thrilled to go. Then it fell through and I'm crushed.,joy,sadness
+262,context,en,sadness,,I smiled outside but felt lonely.,sadness,sadness
+263,context,en,sadness,,He got selected. I didn't and I feel miserable.,sadness,sadness
+264,context,en,sadness,,Yesterday was fun. Now I really miss them.,joy,sadness
+265,context,en,sadness,,They celebrated while I cried alone.,sadness,sadness
+266,context,en,sadness,,The memories are beautiful but remembering them hurts.,joy,sadness
+267,context,en,sadness,,She called it a happy ending. It broke my heart.,sadness,sadness
+268,context,en,sadness,,I was angry at first. Now I'm just sad.,anger,sadness
+269,context,en,sadness,,The trip was lovely. I feel empty now it's over.,sadness,sadness
+270,context,en,sadness,,"The party was amazing. I wish my brother had been there, I miss him.",surprise,joy
+271,Hinglish,hi-en,joy,,"Aaj mera selection ho gaya, bahut khush hoon!",joy,joy
+272,Hinglish,hi-en,joy,,"Finally exam clear hua, kya khushi hai!",joy,joy
+273,Hinglish,hi-en,joy,,"Yaar match jeet gaye, maza aa gaya!",joy,anger
+274,Hinglish,hi-en,joy,,"Aaj ka din awesome tha, dil khush ho gaya.",joy,joy
+275,Hinglish,hi-en,joy,,Mummy ka surprise dekh ke smile nahi ruk rahi.,surprise,surprise
+276,Hinglish,hi-en,joy,,Trip ke liye bohot excited hoon.,joy,joy
+277,Hinglish,hi-en,joy,,"Meri first salary aa gayi, kya feeling hai!",anger,joy
+278,Hinglish,hi-en,joy,,"Finally project chal gaya, khushi ho rahi hai.",joy,joy
+279,Hinglish,hi-en,joy,,Aaj mood ekdum mast hai.,anger,joy
+280,Hinglish,hi-en,joy,,Result dekh ke main bahut happy hoon.,joy,joy
+281,Hinglish,hi-en,anger,,"Yaar order phir cancel kar diya, gussa aa raha hai.",anger,anger
+282,Hinglish,hi-en,anger,,"Itna wait karvaya, seriously kya bakwaas hai!",anger,joy
+283,Hinglish,hi-en,anger,,"Mera credit le liya, I am so angry.",anger,anger
+284,Hinglish,hi-en,anger,,"Meeting phir late hai, irritate ho gaya hoon.",anger,anger
+285,Hinglish,hi-en,anger,,"Bas karo yaar, I'm fed up.",joy,sadness
+286,Hinglish,hi-en,anger,,"Bina pooche files delete kar di, kya yaar!",anger,anger
+287,Hinglish,hi-en,anger,,Customer care ne dimag kharab kar diya.,anger,anger
+288,Hinglish,hi-en,anger,,"Gussa aa raha hai, refund abhi tak nahi mila.",anger,surprise
+289,Hinglish,hi-en,anger,,"Har baar same excuse, ab bas!",anger,anger
+290,Hinglish,hi-en,anger,,Ye traffic se main tang aa gaya hoon.,anger,anger
+291,Hinglish,hi-en,fear,,"Kal interview hai, bahut darr lag raha hai.",fear,fear
+292,Hinglish,hi-en,fear,,Results ko leke anxiety ho rahi hai.,fear,fear
+293,Hinglish,hi-en,fear,,Stage pe jaane se nervous hoon.,fear,fear
+294,Hinglish,hi-en,fear,,Yaar fail hone ka fear hai.,sadness,fear
+295,Hinglish,hi-en,fear,,New job se thoda darr lag raha hai.,fear,fear
+296,Hinglish,hi-en,fear,,Exam ka tension ho raha hai.,fear,fear
+297,Hinglish,hi-en,fear,,Flight mein dar lagta hai mujhe.,fear,surprise
+298,Hinglish,hi-en,fear,,Mujhe presentation ki bahut worry hai.,anger,fear
+299,Hinglish,hi-en,fear,,Deadline miss ho gayi toh? Darr lag raha hai.,fear,fear
+300,Hinglish,hi-en,fear,,Raat mein akele travel karne se scared hoon.,fear,fear
+301,Hinglish,hi-en,sadness,,"Yaar itni mehnat ki phir bhi selection nahi hua, bura lag raha hai.",surprise,joy
+302,Hinglish,hi-en,sadness,,"Aaj friends ki yaad aa rahi hai, feeling low.",sadness,sadness
+303,Hinglish,hi-en,sadness,,"Mera breakup hua, dil toot gaya.",anger,sadness
+304,Hinglish,hi-en,sadness,,Ghar miss kar raha hoon.,anger,sadness
+305,Hinglish,hi-en,sadness,,Result dekh ke bohot disappointed hoon.,sadness,sadness
+306,Hinglish,hi-en,sadness,,Aaj bilkul lonely lag raha hai.,sadness,sadness
+307,Hinglish,hi-en,sadness,,"Kisi ne wish nahi kiya, sad hoon.",surprise,sadness
+308,Hinglish,hi-en,sadness,,"College khatam hua, sabko miss karunga.",anger,sadness
+309,Hinglish,hi-en,sadness,,Yaar rejection se dil dukha hai.,fear,sadness
+310,Hinglish,hi-en,sadness,,"Aaj mood off hai, rona aa raha hai.",sadness,sadness
+311,regional,hi,joy,,आज मैं बहुत खुश हूँ।,joy,joy
+312,regional,hi,joy,,"हम जीत गए, कितनी खुशी है!",fear,joy
+313,regional,hi,joy,,मेरा मन खुशी से भर गया।,joy,joy
+314,regional,hi,joy,,आज का दिन बहुत अच्छा था।,fear,joy
+315,regional,hi,joy,,मुझे अपनी सफलता पर गर्व है।,joy,joy
+316,regional,hi,anger,,मुझे बहुत गुस्सा आ रहा है।,fear,anger
+317,regional,hi,anger,,"कितनी बार समझाऊँ, अब बस!",fear,anger
+318,regional,hi,anger,,उसकी बात सुनकर मैं भड़क उठा।,anger,anger
+319,regional,hi,anger,,इस देरी से मैं तंग आ गया हूँ।,anger,anger
+320,regional,hi,anger,,यह अन्याय देखकर खून खौल उठा।,anger,anger
+321,regional,hi,sadness,,मुझे घर की याद आ रही है।,fear,sadness
+322,regional,hi,sadness,,आज मन बहुत उदास है।,sadness,sadness
+323,regional,hi,sadness,,मेरा दिल टूट गया।,sadness,sadness
+324,regional,hi,sadness,,मैं अकेला महसूस कर रहा हूँ।,fear,sadness
+325,regional,hi,sadness,,उसके जाने से बहुत दुख हुआ।,sadness,sadness
+326,regional,hi,fear,,मुझे अंधेरे से डर लगता है।,fear,fear
+327,regional,hi,fear,,कल की परीक्षा से घबरा रहा हूँ।,fear,fear
+328,regional,hi,fear,,मैं बहुत डरा हुआ हूँ।,surprise,fear
+329,regional,hi,fear,,मुझे नतीजे की चिंता है।,fear,fear
+330,regional,hi,fear,,उस आवाज से मैं डर गया।,fear,fear
+331,regional,mr,joy,,आज मी खूप आनंदी आहे.,fear,joy
+332,regional,mr,joy,,"आपण जिंकलो, किती आनंद झाला!",joy,joy
+333,regional,mr,joy,,"माझी निवड झाली, मी फार खुश आहे.",joy,joy
+334,regional,mr,joy,,आजचा दिवस खूप छान गेला.,anger,joy
+335,regional,mr,joy,,मला माझ्या यशाचा अभिमान आहे.,joy,joy
+336,regional,mr,anger,,मला खूप राग आला आहे.,anger,anger
+337,regional,mr,anger,,"आता पुरे, मी वैतागलो आहे!",anger,anger
+338,regional,mr,anger,,त्याचा खोटेपणा पाहून मला संताप आला.,anger,anger
+339,regional,mr,anger,,या विलंबामुळे माझी चिडचिड होतेय.,fear,anger
+340,regional,mr,anger,,हा अन्याय पाहून माझे रक्त खवळले.,fear,anger
+341,regional,mr,sadness,,मला घरची आठवण येतेय.,fear,sadness
+342,regional,mr,sadness,,आज मन खूप उदास आहे.,sadness,sadness
+343,regional,mr,sadness,,माझं मन दुखावलं गेलं.,joy,sadness
+344,regional,mr,sadness,,मला खूप एकटं वाटतंय.,sadness,sadness
+345,regional,mr,sadness,,तो गेल्याचे खूप दुःख झाले.,fear,sadness
+346,regional,mr,fear,,मला अंधाराची भीती वाटते.,fear,fear
+347,regional,mr,fear,,उद्याच्या परीक्षेची धास्ती वाटतेय.,fear,anger
+348,regional,mr,fear,,मी खूप घाबरलो आहे.,fear,fear
+349,regional,mr,fear,,मला निकालाची चिंता वाटतेय.,fear,fear
+350,regional,mr,fear,,त्या आवाजाने मी दचकलो आणि घाबरलो.,fear,fear
