@@ -168,6 +168,10 @@ def _meter(kind, now):
     expiry = (timestamp // 86400 + 1) * 86400
     url = os.getenv("UPSTASH_REDIS_REST_URL", "")
     auth = os.getenv("UPSTASH_REDIS_REST_TOKEN", "")
+    # Vercel Marketplace supplies the KV_* pair. Never mix two stores' credentials.
+    if not (url or auth) and os.getenv("VERCEL") == "1":
+        url = os.getenv("KV_REST_API_URL", "")
+        auth = os.getenv("KV_REST_API_TOKEN", "")
     shared = bool(url or auth or os.getenv("VERCEL") == "1")
     salt = os.getenv("BHAVANA_VISITOR_SECRET", "")
     if shared and len(salt) < 32:

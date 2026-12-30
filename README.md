@@ -2,7 +2,7 @@
 
 **Explore how a feeling changes across a story, in your own words or voice.**
 
-Built by [Vighnesh Sarmalkar](https://github.com/vigszz) · [See an example](#a-reading-in-context) · [Model results](#model-results) · [Run locally](#run-locally)
+Built by [Vighnesh Sarmalkar](https://github.com/vigszz) · [**Try Bhavana live**](https://bhavana-ai.vercel.app/) · [See an example](#a-reading-in-context) · [Model results](#model-results) · [Run locally](#run-locally)
 
 ![Python](https://img.shields.io/badge/Python-3.11%20%7C%203.12-3776AB) ![FastAPI](https://img.shields.io/badge/API-FastAPI-008578) ![LangChain](https://img.shields.io/badge/LangChain-Pydantic-59498C) ![ONNX Runtime](https://img.shields.io/badge/ONNX%20Runtime-INT8-474675)
 
@@ -33,7 +33,7 @@ Bhavana lets you choose what you need from a reflection. **Just listen** keeps t
 | Output | Six model scores and a caution when context is unclear | Reflection, supporting excerpts, emotional trajectory and rewrites |
 | Audio | Typed input, optional browser speech | Transcription, acoustic measurements and AI playback |
 
-The screenshots show the app running locally. This repository includes the MiniLM model through Git LFS. In public mode, the host supplies the key. Visitors can select **Use GPT** without entering credentials. Each browser gets up to 10 GPT analyses, 5 recordings, 5 AI playbacks and 5 rewrites per UTC day, subject to [shared limits](docs/setup.md#public-demo-limits). Choose **Settings → Check usage** for your counts.
+Try the [public demo](https://bhavana-ai.vercel.app/) or run it locally. This repository includes the MiniLM model through Git LFS. In public mode, the host supplies the key. Visitors can select **Use GPT** without entering credentials. Each browser gets up to 10 GPT analyses, 5 recordings, 5 AI playbacks and 5 rewrites per UTC day, subject to [shared limits](docs/setup.md#public-demo-limits). Choose **Settings → Check usage** for your counts.
 
 ## How it works
 

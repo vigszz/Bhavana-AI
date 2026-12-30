@@ -68,7 +68,7 @@ For a new installation start with [the template](../.env.example). To upgrade a 
 
 ### Shared hosting
 
-On one persistent machine, public mode can use SQLite. For multiple instances configure one shared Upstash Redis database for the deployment. Set `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` and a stable random `BHAVANA_VISITOR_SECRET` of at least 32 characters as backend secrets. Generate the latter locally with `python -c "import secrets; print(secrets.token_urlsafe(32))"`. Use a separate database for staging. Disable eviction so quota keys survive until reset.
+On one persistent machine, public mode can use SQLite. For multiple instances configure one shared Upstash Redis database for the deployment. Set `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` and a stable random `BHAVANA_VISITOR_SECRET` of at least 32 characters as backend secrets. On Vercel, the Marketplace integration can supply `KV_REST_API_URL` and `KV_REST_API_TOKEN` instead of the two Upstash variables. You still need the visitor secret. Generate the latter locally with `python -c "import secrets; print(secrets.token_urlsafe(32))"`. Use a separate database for staging. Disable eviction so quota keys survive until reset.
 
 The app reserves counters together in a single Redis script. When `VERCEL=1` or a Redis setting is present, missing storage credentials or a failed reservation disable paid requests. On Vercel the app uses the platform's `x-vercel-forwarded-for` header. For other hosts, configure the ASGI server to trust only the actual reverse proxy. Add edge rate limiting before public launch. Validate that the hosting plan can serve the ONNX weights and audio dependencies.
 
@@ -93,4 +93,4 @@ The evaluation CSVs are the original Colab comparison. INT8 was remeasured on CP
 
 Run `python -m pip install pytest` then `python -m pytest -q test_app.py` for offline tests. Paid endpoints are mocked. export_onnx.py is optional for rebuilding from the original checkpoint with CPU torch 2.8, transformers 4.57.3, onnx 1.19.1 and onnxruntime 1.23.2. Provide the original checkpoint directory and destination ONNX path as arguments, allowing space for base.onnx.
 
-Before public hosting, review model and dataset terms, platform size and memory limits, authenticated access, rate limiting, privacy and persistent metering. Vercel deployment is intentionally outside this local build.
+Before public hosting, review model and dataset terms, platform size and memory limits, authenticated access, rate limiting, privacy and persistent metering. Enable Git LFS before deploying and confirm that `/health` returns `model_loaded: true` after startup.

@@ -27,7 +27,8 @@ def client(monkeypatch, tmp_path, classifier):
 
     for name, value in dotenv_values(".env.example").items():
         monkeypatch.setenv(name, value)
-    monkeypatch.delenv("VERCEL", raising=False)
+    for name in ("VERCEL", "KV_REST_API_URL", "KV_REST_API_TOKEN"):
+        monkeypatch.delenv(name, raising=False)
     monkeypatch.setenv("BHAVANA_PUBLIC", "false")
     monkeypatch.setattr(limits, "DB", tmp_path / "demo.db")
     monkeypatch.setattr(limits, "_buckets", limits.OrderedDict())
@@ -325,11 +326,12 @@ def test_atomic_reservations(public, monkeypatch):
         limits.visitor.reset(token)
 
 
-def test_shared_store(public, monkeypatch):
+@pytest.mark.parametrize("prefix", ["UPSTASH_REDIS_REST_", "KV_REST_API_"])
+def test_shared_store(public, monkeypatch, prefix):
     monkeypatch.setenv("VERCEL", "1")
     monkeypatch.setenv("BHAVANA_VISITOR_SECRET", "t" * 32)
-    monkeypatch.setenv("UPSTASH_REDIS_REST_TOKEN", "testing-only")
-    monkeypatch.setenv("UPSTASH_REDIS_REST_URL", "https://quota.invalid")
+    monkeypatch.setenv(prefix + "TOKEN", "testing-only")
+    monkeypatch.setenv(prefix + "URL", "https://quota.invalid")
     transport = MagicMock()
     monkeypatch.setattr(limits.httpx, "post", transport)
     transport.return_value.json.return_value = {"result": [5, 15, 5, 1, 5, 0, 0, 0]}
