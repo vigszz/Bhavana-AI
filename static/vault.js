@@ -126,7 +126,7 @@
 
   function showTracker(s) {
     vaultForm.hidden = true;
-    say(vaultInfo, "One check-in a day, just for you. Your ratings stay in this browser, encrypted with your vault passphrase.");
+    say(vaultInfo, "One check-in per day, encrypted in this browser. Revisit past months with the arrows. Blank days have no rating.");
     Mood.show(tracker, s.rows, async (day, score, position) => {
       if (session !== s || s.working) return false;
       const rows = Mood.update(s.rows, day, score);

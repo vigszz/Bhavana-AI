@@ -8,6 +8,11 @@ const Mood = (() => {
     return Array.from({length:7}, (_, i) =>
       new Date(end.getFullYear(), end.getMonth(), end.getDate()-offset*7-6+i, 12));
   }
+  function month(end, offset) {
+    const year = end.getFullYear(), index = end.getMonth() - offset;
+    const length = new Date(year, index + 1, 0, 12).getDate();
+    return Array.from({length}, (_, i) => new Date(year, index, i + 1, 12));
+  }
   const valid = r => r?.kind === "mood" && /^\d{4}-\d{2}-\d{2}$/.test(r.day) &&
     Number.isInteger(r.score) && r.score >= 1 && r.score <= 5;
   const update = (rows, day, score) => {
@@ -34,7 +39,29 @@ const Mood = (() => {
   function show(root, rows, save, position = {}) {
     const today = new Date();
     const ratings = new Map(rows.filter(valid).map(r => [r.day,r.score]));
-    let offset = position.offset ?? 0, selected = position.selected ?? 6, working = false;
+    let monthly = position.monthly ?? true;
+    let offset = position.offset ?? 0, selected = position.selected ?? today.getDate()-1, working = false;
+    const lastDay = () => monthly ? (offset ? new Date(today.getFullYear(),today.getMonth()-offset+1,0).getDate() : today.getDate())-1 : 6;
+    function navigate(delta) {
+      offset += delta;
+      selected = lastDay();
+      draw();
+    }
+    function switchView(toMonth) {
+      if (monthly === toMonth) return;
+      const date = (monthly ? month : week)(today,offset)[selected];
+      if (toMonth) {
+        offset = (today.getFullYear()-date.getFullYear())*12 + today.getMonth()-date.getMonth();
+        selected = date.getDate()-1;
+      } else {
+        const utcDay = d => Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()) / 86400000;
+        const age = utcDay(today)-utcDay(date);
+        offset = Math.floor(age/7);
+        selected = 6-age%7;
+      }
+      monthly = toMonth;
+      draw();
+    }
     const make = (label, action, cls="") => {
       const b = btn(label, () => { if (!working) return action(); });
       b.className = cls;
@@ -42,20 +69,31 @@ const Mood = (() => {
     };
     function draw(message="") {
       root.replaceChildren();
-      const dates = week(today,offset);
+      const dates = (monthly ? month : week)(today,offset);
       const day = dayKey(dates[selected]);
       const current = ratings.get(day);
       const values = dates.map(d => ratings.get(dayKey(d)));
-      const count = values.filter(Boolean).length;
+      const logged = values.filter(Boolean);
+      const count = logged.length;
       let choice = current;
       const head = node("div","moodHead");
-      const prev = make("‹",()=>{offset++;draw()});
-      const next = make("›",()=>{offset--;draw()});
-      prev.setAttribute("aria-label","Previous seven days");
-      next.setAttribute("aria-label","Next seven days");
+      const prev = make("‹",()=>navigate(1));
+      const next = make("›",()=>navigate(-1));
+      prev.setAttribute("aria-label",monthly ? "Previous month" : "Previous seven days");
+      next.setAttribute("aria-label",monthly ? "Next month" : "Next seven days");
       next.disabled = !offset;
-      head.append(prev,node("span","",format(dates[0])+" – "+format(dates[6])+" "+dates[6].getFullYear()),next);
-      const plot = node("div","moodPlot");
+      const period = monthly ? format(dates[0],{month:"long",year:"numeric"}) :
+        format(dates[0])+" – "+format(dates[6])+" "+dates[6].getFullYear();
+      head.append(prev,node("span","periodLabel",period),next);
+      const toggle = node("div","periodToggle");
+      for (const name of ["Week","Month"]) {
+        const button = make(name,()=>switchView(name==="Month"));
+        button.setAttribute("aria-pressed", String(monthly === (name==="Month")));
+        toggle.append(button);
+      }
+      head.append(toggle);
+      const plot = node("div",monthly ? "moodPlot monthPlot" : "moodPlot");
+      plot.style.setProperty("--days",String(dates.length));
       const scale = node("div","moodScale");
       for (let i=4;i>=0;i--) {
         const icon = face(i);
@@ -67,9 +105,12 @@ const Mood = (() => {
         const score = values[i];
         const column = make("",()=>{selected=i;draw();root.querySelectorAll(".moodDay")[i].focus()},"moodDay");
         column.setAttribute("aria-pressed",String(i===selected));
-        column.title = format(d)+" · "+(labels[score-1] || "No check-in");
+        column.disabled = i > lastDay();
+        column.title = format(d)+" · "+(column.disabled ? "Future date" : labels[score-1] || "No check-in");
         column.setAttribute("aria-label", column.title);
-        column.append(node("span","weekday",format(d,{weekday:"short"})),node("span","dateNum",d.getDate()));
+        if (!monthly) column.append(node("span","weekday",format(d,{weekday:"short"})));
+        if (!monthly || i%7===0 && i < dates.length-3 || i===dates.length-1)
+          column.append(node("span","dateNum",d.getDate()));
         if (score) {
           const point = node("span","moodPoint");
           point.style.top = (14+(5-score)*32)+"px";
@@ -88,9 +129,29 @@ const Mood = (() => {
         plot.append(column);
       });
       const summary = node("div","moodHead");
-      summary.append(node("small","", count ? count+" of 7 days logged · Select a day to edit" : "Pick a day and a face to start your graph."));
-      if(offset) summary.append(make("Today",()=>{offset=0;selected=6;draw()}));
-      const title = node("h3","",day===dayKey(today) ? "How was today?" : "How was "+format(dates[selected])+"?");
+      const range = count ? labels[Math.min(...logged)-1] +
+        (Math.min(...logged) === Math.max(...logged) ? "" : " to "+labels[Math.max(...logged)-1]) : "";
+      summary.append(node("small","", count ?
+        count+" of "+dates.length+" days logged · "+range :
+        "Pick a day and a face to start your graph."));
+      if(offset || day!==dayKey(today)) summary.append(make("Today",()=>{offset=0;selected=lastDay();draw()}));
+      const title = node("div","datePicker");
+      const picker = node("select","checkinDate");
+      picker.setAttribute("aria-label","Choose check-in date");
+      dates.slice(0,lastDay()+1).forEach((d,i)=>{
+        const option = node("option","",format(d,{weekday:"short",day:"numeric",month:"short"})+
+          (dayKey(d)===dayKey(today) ? " · Today" : "") + (values[i] ? " · "+labels[values[i]-1] : ""));
+        option.value=String(i);
+        option.selected=i===selected;
+        picker.append(option);
+      });
+      picker.onchange=()=>{
+        if(working) {picker.value=String(selected);return;}
+        selected=Number(picker.value);
+        draw();
+        root.querySelector(".checkinDate").focus();
+      };
+      title.append(node("span","","How was your day?"),picker);
       const choices = node("div","moodChoices");
       const actions = node("div","moodActions");
       const status = node("small","",message);
@@ -100,7 +161,7 @@ const Mood = (() => {
         working=true;
         say(status,"Saving…");
         try {
-          if (!await save(day,score,{offset,selected})) return;
+          if (!await save(day,score,{offset,selected,monthly})) return;
           if (score) ratings.set(day,score);
           else ratings.delete(day);
           draw(score ? "Saved securely in this browser." : "Check-in removed.");
@@ -129,5 +190,5 @@ const Mood = (() => {
     }
     draw();
   }
-  return {show, valid, update, week, dayKey};
+  return {show, valid, update, week, month, dayKey};
 })();

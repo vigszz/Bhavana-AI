@@ -28,3 +28,28 @@
 .moodActions .primary{flex:1}
 #hist.tracking #eraseVault{display:none}
 @media(max-width:370px){#tracker .moodChoices button{font-size:11px}.moodChoices svg{width:30px}}
+#hist.tracking{width:min(670px,95vw)}
+#tracker .moodHead:first-child{justify-content:start;flex-wrap:wrap}
+.periodLabel{font:19px Georgia;text-align:center;min-width:142px}
+.periodToggle{display:flex;gap:2px;padding:3px;border:1px solid #ffffff20;border-radius:24px;margin-left:auto;background:#0c0a1d55}
+#tracker .periodToggle button{font:13px Arial;border:none;background:none;padding:9px 17px}
+#tracker .periodToggle button[aria-pressed=true]{background:#d2c3ff;color:#241d3d}
+#tracker .monthPlot{grid-template-columns:24px repeat(var(--days),minmax(0,1fr));padding-right:12px}
+#tracker .monthPlot .moodDay{height:185px;min-width:0;border-radius:6px}
+#tracker .monthPlot .moodDay:disabled{opacity:.24}
+.monthPlot .dateNum{font:12px Arial;color:#cec6e7}
+.monthPlot .moodPoint{width:10px;height:10px;box-shadow:0 0 0 2px #ffffff12}
+.monthPlot [aria-pressed=true] .moodPoint{box-shadow:0 0 0 3px #e6deff88}
+.datePicker{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:8px;margin:12px 0}
+.datePicker span{font:20px Georgia}
+#tracker .checkinDate{font:14px Arial;max-width:100%;padding:9px;color-scheme:dark}
+#tracker .moodDay:focus-visible{outline:2px solid #f1deff;outline-offset:1px}
+@media(max-width:540px){
+ #tracker .moodHead:first-child{justify-content:center}
+ .periodToggle{order:-1;flex-basis:100%;margin:0 0 5px}
+ .periodToggle button{flex:1}
+ .periodLabel{flex:1;font-size:17px}
+ .monthPlot .moodPoint{width:8px;height:8px;border-width:1px}
+ .datePicker span{font-size:17px}
+ .checkinDate{flex:1;min-width:165px}
+}
