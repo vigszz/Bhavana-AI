@@ -46,11 +46,12 @@
     items.replaceChildren();
     expire();
   }
+  lockReading.onclick = lockVault;
   hist.onclose = closeSession;
   window.addEventListener("storage", e => {
     if (e.key === slot || e.key === null) lockVault();
   });
-  window.addEventListener("reflection-reset", () => { reading = false; expire(); });
+  window.addEventListener("reflection-reset", () => { reading = false; lockReading.hidden = true; expire(); });
   window.addEventListener("pagehide", () => {
     if (hist.open) hist.close();
     closeSession();
@@ -127,6 +128,7 @@
         hist.close();
         reset();
         reading = true;
+        lockReading.hidden = false;
         expire();
         render(row);
       }), btn("Delete", async () => {

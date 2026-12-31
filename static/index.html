@@ -539,7 +539,7 @@
         </button>
       </div>
       <button id="allowance" hidden onclick="prefs.showModal();usage()" aria-live="polite">Check daily limits</button>
-      <small>MiniLM processes text on Bhavana’s server. Save only in this browser.</small>
+      <small>MiniLM processes text on Bhavana’s server. History stays in this browser.</small>
       <div id="clipInfo"></div>
     </article>
     <div id="examples">
@@ -550,6 +550,7 @@
     </div>
   </section>
   <section id="result" hidden>
+    <button id="lockReading" hidden>Lock saved reflection</button>
     <h1 id="heading">A moment <i>for you</i></h1>
     <p id="sourceName"></p><div id="localNotice" role="status" hidden></div>
     <article>
@@ -708,7 +709,7 @@
   <div class="row"><small>Private history · This browser</small><button onclick="hist.close()">Close ×</button></div>
   <h2 id="vaultTitle">Saved reflections</h2>
   <p id="vaultInfo"></p>
-  <form id="vaultForm" hidden>
+  <form id="vaultForm" method="post" hidden>
     <label>Passphrase<input type="password" id="phrase" required autocomplete="off" maxlength="512"></label>
     <label id="repeatLabel">Repeat passphrase<input type="password" id="repeatPhrase" autocomplete="off" maxlength="512"></label>
     <button class="primary" id="vaultAction">Unlock</button>
