@@ -80,7 +80,7 @@ async def timings(request, call_next):
             )
             if not limits.throttle(host, group):
                 return JSONResponse(
-                    {"detail": "Please try again in a minute."}, status_code=429
+                    {"detail": "Please try again in a minute."}, status_code=429, headers={"Retry-After": "60"}
                 )
         context = limits.visitor.set((token, host))
         try:
@@ -100,6 +100,13 @@ async def timings(request, call_next):
             )
     else:
         response = await call_next(request)
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["Referrer-Policy"] = "no-referrer"
+    response.headers["Content-Security-Policy"] = (
+        "default-src 'self'; script-src 'self'; script-src-attr 'unsafe-inline'; "
+        "style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; "
+        "object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"
+    )
     response.headers["Server-Timing"] = (
         f"backend;dur={(perf_counter() - start) * 1000:.1f}"
     )

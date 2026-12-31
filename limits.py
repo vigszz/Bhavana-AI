@@ -43,6 +43,18 @@ def setting(name, default):
     return value
 
 
+# Sign anonymous cookies with a separate domain from quota identifiers.
+# Local single-process demos without a configured secret use a temporary key.
+_local_key = secrets.token_bytes(32)
+
+
+def sign_visitor(nonce):
+    key = os.getenv("BHAVANA_VISITOR_SECRET", "").encode() or _local_key
+    day = datetime.now(timezone.utc).date().isoformat()
+    tag = hmac.digest(key, f"visitor:{day}:{nonce}".encode(), "sha256").hex()
+    return nonce + "." + tag
+
+
 def identify(request):
     token = request.cookies.get(COOKIE, "")
     host = request.client.host if request.client else "unknown"
@@ -52,10 +64,13 @@ def identify(request):
             .split(",")[0]
             .strip()
         )
-    if not re.fullmatch("[a-f0-9]{48}", token):
+    if not (
+        re.fullmatch(r"[a-f0-9]{48}\.[a-f0-9]{64}", token)
+        and hmac.compare_digest(token, sign_visitor(token[:48]))
+    ):
         # Direct API clients without a cookie share one network allowance.
         token = (
-            secrets.token_hex(24)
+            sign_visitor(secrets.token_hex(24))
             if request.url.path in ("/", "/usage")
             else "api:" + host
         )
@@ -240,7 +255,12 @@ def _meter(kind, now):
     )
     if kind:
         return
+    # A feature can exceed the remaining reserve before the total hits the cap.
+    remaining = budget - counts[1]
     return {
+        "retry_after": 60 - timestamp % 60 if counts[3] >= rows[3].limit else 0,
+        "network_limit_reached": counts[2] >= rows[2].limit,
+        "analysis_budget_low": remaining < setting("RESERVE_ANALYSIS_CENTS", FEATURES["analysis"][2]),
         "public": True,
         "day": day,
         "shared_limit_reached": counts[0] >= daily

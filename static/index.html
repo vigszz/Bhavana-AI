@@ -462,6 +462,16 @@
 .scoreTrack,.scoreFill{height:8px;border-radius:8px;background:#ffffff14}
 .scoreFill{background:linear-gradient(90deg,#9482ef,#ace5e0);transform-origin:left;animation:grow .5s ease}
 @media(prefers-reduced-motion:reduce){.scoreFill{animation:none}}
+#hist,#policy{width:min(490px,94%);max-height:88dvh;overflow:auto;text-align:left}
+#hist h2,#policy h2{font:normal 28px Georgia;margin:8px 0}
+#hist p,#policy p{font:15px/1.55 Arial;color:#ddd9f1;margin:12px 0;text-align:left}
+#hist input{display:block;width:100%;font-size:16px}
+#vaultStatus{color:#ffd4b5}
+#items>div{display:flex;gap:8px;border-bottom:1px solid #ffffff22}
+#items button:first-child{flex:1;text-align:left;white-space:normal}
+#allowance{font-size:13px;color:#d2c8ff;margin:8px auto;white-space:normal;line-height:1.5}
+#policy a{color:#c9baff}
+[hidden]{display:none!important}
 </style>
 <header>
   <b
@@ -479,7 +489,7 @@
       <svg viewBox="0 0 24 24">
         <path d="M3 5v5h5M3 10a9 9 0 1 1 1 7M12 7v6l4 2" /></svg
       >History</button
-    ><button aria-label="Settings" onclick="prefs.showModal()">
+    ><button aria-label="Settings" onclick="prefs.showModal();if(publicDemo)usage()">
       <svg viewBox="0 0 24 24">
         <path d="M3 7h6m4 0h8M3 17h10m4 0h4" />
         <circle cx="11" cy="7" r="2" />
@@ -528,6 +538,8 @@
           Discard
         </button>
       </div>
+      <button id="allowance" hidden onclick="prefs.showModal();usage()" aria-live="polite">Check daily limits</button>
+      <small>MiniLM processes text on Bhavana’s server. Save only in this browser.</small>
       <div id="clipInfo"></div>
     </article>
     <div id="examples">
@@ -608,7 +620,7 @@
       <div class="actions">
         <button onclick="copyReport()">Copy</button
         ><button onclick="download()">Export PNG</button
-        ><button onclick="saveEntry()">Save on device</button>
+        ><button onclick="saveEntry()">Save securely</button>
       </div>
     </article>
     <button style="margin: 20px auto" onclick="reset()">
@@ -617,6 +629,7 @@
   </section>
   <small id="note" role="status"></small>
   <footer class="signature">Designed &amp; built by <strong>Vighnesh Sarmalkar</strong>
+    <button onclick="policy.showModal()">Privacy &amp; data</button>
     <button onclick="document.getElementById('guide').showModal()">How it works ↗</button>
   </footer>
 </main>
@@ -627,11 +640,11 @@
   <ol>
     <li><h3>Choose what you need</h3><p>With GPT enabled, choose Just listen for acknowledgement, Help me understand to explore what you feel, or Help me move forward for a practical next step.</p></li>
     <li><h3>Write or record</h3><p>Type a thought or record up to 30 seconds. Stop &amp; send or the time limit sends audio to OpenAI for transcription. Discard cancels before upload. Check the transcript before continuing.</p></li>
-    <li><h3>See how your words are interpreted</h3><p>Local MiniLM estimates one of six emotions. For a personalised reflection, enter your private code in Settings and select Use GPT. Bhavana then sends your text and available voice measurements to OpenAI. GPT considers 24 emotions, plus neutral and uncertain. If GPT is unavailable, MiniLM takes over.</p></li>
+    <li><h3>See how your words are interpreted</h3><p>Server-based MiniLM estimates one of six emotions. For a personalised reflection, enter your private code in Settings and select Use GPT. Bhavana then sends your text and available voice measurements to OpenAI. GPT considers 24 emotions, plus neutral and uncertain. If GPT is unavailable, MiniLM takes over.</p></li>
     <li><h3>Explore the evidence</h3><p>Open Explore your emotions to see the available detail. In GPT mode, select a moment to read the supporting words. Voice insights can show pitch, energy and pauses. Only you can say whether the interpretation fits.</p></li>
-    <li><h3>Decide what to keep</h3><p>Listen can send the reply to OpenAI for AI playback. You can switch to a browser voice in Settings. Reflections appear in History only when you save them on this device.</p></li>
+    <li><h3>Decide what to keep</h3><p>Listen can send the reply to OpenAI for AI playback. You can switch to a browser voice in Settings. Reflections appear in History only when you save them in this browser with a passphrase.</p></li>
   </ol>
-  <details><summary>Behind the scenes</summary><p>FastAPI handles requests. LangChain and Pydantic structure the GPT response. Bhavana checks each highlighted excerpt against the original passage. Librosa and Praat-Parselmouth measure sound locally. The fine-tuned multilingual MiniLM runs on the CPU with ONNX Runtime.</p></details>
+  <details><summary>Behind the scenes</summary><p>FastAPI handles requests. LangChain and Pydantic structure the GPT response. Bhavana checks each highlighted excerpt against the original passage. Librosa and Praat-Parselmouth measure sound on the server. The fine-tuned multilingual MiniLM runs on the CPU with ONNX Runtime.</p></details>
   <button class="primary" onclick="this.closest('dialog').close()">Back to Bhavana</button>
 </dialog>
 <dialog id="prefs">
@@ -680,15 +693,30 @@
   <button onclick="usage()">Check usage</button><small id="meter" role="status"></small
   ><button class="primary" onclick="prefs.close()">Done</button>
 </dialog>
-<dialog id="hist">
-  <b>Saved reflections</b>
-  <p>
-    Only entries you save are kept in this browser. Anyone using this browser
-    profile can see them.
-  </p>
-  <div id="items"></div>
-  <button onclick="clearAll()">Delete all</button
-  ><button onclick="hist.close()">Close</button>
+<dialog id="policy" aria-labelledby="privacyTitle">
+  <div class="row"><small>Bhavana 2.0</small><button onclick="policy.close()">Close ×</button></div>
+  <h2 id="privacyTitle">Privacy &amp; data</h2>
+  <p><strong>Before you reflect</strong> · Text goes to Bhavana’s server on Vercel for analysis, including when you use MiniLM. Avoid names or details you don’t want processed.</p>
+  <p><strong>Optional services</strong> · GPT sends text and available voice metrics to OpenAI. Rewrites send your text. Recording sends audio for transcription when you stop and send or reach 30 seconds. AI playback sends reply text. Browser voices may use your device provider.</p>
+  <p>Hosting and AI providers may retain request data under their policies. See <a href="https://openai.com/enterprise-privacy/" target="_blank" rel="noreferrer">OpenAI privacy</a> and <a href="https://vercel.com/legal/privacy-policy" target="_blank" rel="noreferrer">Vercel privacy</a>.</p>
+  <p><strong>Saved history</strong> · Only Save securely adds a reflection. This browser encrypts text, results, feedback and available voice measurements with your passphrase. Audio is excluded. Older entries remain readable in browser storage until you protect or delete them. Close older Bhavana tabs before upgrading.</p>
+  <p>History stays in this browser profile on this site. Clearing site data or losing your passphrase can permanently remove access. Delete individual entries in History or erase the vault. Copies and downloads are outside the vault. Protect your screen while reading.</p>
+  <p><strong>Usage</strong> · The public demo uses a daily visitor cookie and temporary Redis counters with hashed browser and network identifiers. Quotas reset at 05:30 IST. People on the same network share limits. Paid attempts can count even if the provider fails.</p>
+  <button onclick="policy.close();historyView()">Manage history</button>
 </dialog>
-<script src="/static/app.js?v=public2"></script>
+<dialog id="hist" aria-labelledby="vaultTitle">
+  <div class="row"><small>Private history · This browser</small><button onclick="hist.close()">Close ×</button></div>
+  <h2 id="vaultTitle">Saved reflections</h2>
+  <p id="vaultInfo"></p>
+  <form id="vaultForm" hidden>
+    <label>Passphrase<input type="password" id="phrase" required autocomplete="off" maxlength="512"></label>
+    <label id="repeatLabel">Repeat passphrase<input type="password" id="repeatPhrase" autocomplete="off" maxlength="512"></label>
+    <button class="primary" id="vaultAction">Unlock</button>
+  </form>
+  <small id="vaultStatus" role="status"></small>
+  <div id="items"></div>
+  <button id="eraseVault" hidden>Erase vault</button>
+</dialog>
+<script src="/static/app.js?v=vault1"></script>
+<script src="/static/vault.js?v=1"></script>
 <script src="/static/orb.js"></script>

@@ -388,3 +388,16 @@ def test_check_connection(monkeypatch, caplog):
     assert get.call_args.kwargs["headers"]["Authorization"] == "Bearer test-value"
     assert "HTTP 200" in caplog.text
     assert "test-value" not in caplog.text
+
+
+def test_signed_visitor_and_usage(public, monkeypatch):
+    cookie = public.cookies.get(limits.COOKIE)
+    assert cookie == limits.sign_visitor(cookie[:48])
+    public.cookies.clear()
+    public.cookies.set(limits.COOKIE, "0" * 48)
+    res = public.get("/usage")
+    assert limits.COOKIE in res.headers["set-cookie"]
+    assert res.json()["retry_after"] == 0
+    assert "frame-ancestors 'none'" in res.headers["content-security-policy"]
+    monkeypatch.setenv("DAILY_BUDGET_CENTS", "2")
+    assert public.get("/usage").json()["analysis_budget_low"]

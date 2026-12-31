@@ -26,7 +26,7 @@ document.getElementById("demoHelp").hidden = !publicDemo;
 const privacy = publicDemo
   ? "No sign-in needed · Select Use GPT for a personal reflection, or leave it off for MiniLM."
   :
-  "Private by default · Local MiniLM · Six emotions. For thoughtful responses, enter your code in Settings and enable GPT.";
+  "Server-based MiniLM · Six emotions. For thoughtful responses, enter your code in Settings and enable GPT.";
 note.textContent = privacy;
 cloud.onchange = () => {
   say(
@@ -93,6 +93,7 @@ async function request(path, obj) {
     body: obj ? (form ? obj : JSON.stringify(obj)) : undefined,
     signal: AbortSignal.timeout(95000),
   });
+  if (publicDemo && obj) void usage();
   if (!res.ok) {
     let err = await res.json().catch(() => ({}));
     throw Error(
@@ -103,10 +104,21 @@ async function request(path, obj) {
   }
   return res;
 }
+let usageVersion = 0;
 async function usage() {
+  const version = ++usageVersion;
   try {
     let a = await (await request("usage")).json();
+    if (version !== usageVersion) return;
     if (a.public) {
+      const {used, limit} = a.features.analysis;
+      say(allowance, (!a.configured ? "Cloud offline · MiniLM available" :
+        a.network_limit_reached ? "Network limit reached · MiniLM available" :
+        a.shared_limit_reached || a.analysis_budget_low ? "Shared GPT limit reached · MiniLM available" :
+        a.retry_after ? "Network busy · Try again in a minute" :
+        used >= limit ? "GPT allowance used · MiniLM available" :
+        "GPT · " + (limit - used) + " of " + limit + " left") +
+        " · Resets 05:30 IST · View limits");
       const lines = Object.entries({
         analysis: "GPT analyses", audio: "Recordings", speech: "AI playbacks", rewrite: "Rewrites"
       }).map(([key, label]) => {
@@ -114,7 +126,10 @@ async function usage() {
         return label + "   " + used + " / " + limit;
       });
       if (!a.configured) lines.unshift("MiniLM only · Cloud features are offline.");
+      else if (a.network_limit_reached) lines.unshift("Network allowance used · MiniLM is available.");
       else if (a.shared_limit_reached) lines.unshift("Shared allowance used · MiniLM is available.");
+      else if (a.analysis_budget_low) lines.unshift("Shared GPT budget used · MiniLM is available.");
+      else if (a.retry_after) lines.unshift("Network busy · Try again in a minute.");
       lines.push("Daily limits reset at 05:30 IST.");
       return say(meter, lines.join("\n"));
     }
@@ -126,6 +141,8 @@ async function usage() {
       "Both daily limits reset at 05:30 IST."
     ].join("\n"));
   } catch (e) {
+    if (version !== usageVersion) return;
+    if (publicDemo) say(allowance, "Usage unavailable · Check again");
     say(meter, e.message);
   }
 }
@@ -204,11 +221,11 @@ function render(obj) {
   tint(name);
   say(
     sourceName,
-    s ? "Support" : g ? "Bhavana · GPT reflection" : "MiniLM · Local estimate",
+    s ? "Support" : g ? "Bhavana · GPT reflection" : "MiniLM · Server estimate",
   );
   const banner = document.getElementById("localNotice");
   banner.hidden = !b;
-  say(banner, b ? (r.notice || "Local mode selected. Enable Use GPT on the home screen for a personal response.") : "");
+  say(banner, b ? (r.notice || "MiniLM selected. Enable Use GPT on the home screen for a personal response.") : "");
   say(
     label,
     s
@@ -241,7 +258,7 @@ function render(obj) {
         ? "Bhavana is an AI and cannot provide emergency assistance."
         : g
           ? "An AI interpretation, open to correction."
-          : "Your feedback stays on this device."),
+          : "Feedback stays in this tab unless saved."),
   );
   chart.replaceChildren();
   moments.replaceChildren();
@@ -434,6 +451,7 @@ function stats(a,el){
   el.append(node("small","gloss","Gaps in pitch indicate unvoiced frames. Energy closer to 0 dBFS means a stronger recorded signal. These estimates cannot establish how you feel."));
 }
 function reset() {
+  window.dispatchEvent(new Event("reflection-reset"));
   finish();
   answer.replaceChildren();
   analysis.replaceChildren();
@@ -544,51 +562,6 @@ function download() {
   link.href = can.toDataURL();
   link.download = "Bhavana.png";
   link.click();
-}
-const key4 = "bhavana4";
-function entries() {
-  return JSON.parse(localStorage.getItem(key4) || "[]");
-}
-function saveEntry() {
-  if (
-    confirm(
-      "Save this text, analysis, available voice metrics and feedback in this browser? No audio is saved.",
-    )
-  )
-    try {
-      localStorage.setItem(key4, JSON.stringify([entry, ...entries()]));
-      say(note, "Saved on this device.");
-    } catch {
-      say(note, "Browser storage unavailable or full.");
-    }
-}
-function historyView() {
-  if (busy || listening) return;
-  let saved = entries();
-  say(items, saved.length ? "" : "Nothing saved yet.");
-  saved.forEach((item, i) => {
-    let row = document.createElement("div");
-    row.append(
-      btn(item.text.slice(0, 42), () => {
-        hist.close();
-        reset();
-        render(item);
-      }),
-      btn("Delete", () => {
-        saved.splice(i, 1);
-        localStorage.setItem(key4, JSON.stringify(saved));
-        historyView();
-      }),
-    );
-    items.append(row);
-  });
-  if (!hist.open) hist.showModal();
-}
-function clearAll() {
-  if (confirm("Delete all saved Bhavana reflections?")) {
-    localStorage.removeItem(key4);
-    historyView();
-  }
 }
 function connectAudio() {
   if (!ctx) ctx = new AudioContext();
@@ -807,4 +780,11 @@ async function speak(preview) {
       else end();
     }
   }
+}
+
+
+if (publicDemo) {
+  allowance.hidden = false;
+  void usage();
+  window.addEventListener("focus", () => { if (!busy) void usage(); });
 }
