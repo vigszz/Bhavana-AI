@@ -42,6 +42,7 @@
   }
   function closeSession() {
     session = null;
+    tracker.replaceChildren();
     vaultForm.reset();
     items.replaceChildren();
     expire();
@@ -83,9 +84,11 @@
     s.rows = rows;
   }
 
-  function openVault(pending) {
+  function openVault(pending, tracking = false) {
     if (busy || listening || hist.open) return;
     closeSession();
+    hist.className = tracking ? "tracking" : "";
+    say(vaultTitle, tracking ? "Mood tracker" : "Saved reflections");
     hist.showModal();
     vaultForm.hidden = eraseVault.hidden = true;
     say(vaultStatus, "");
@@ -94,17 +97,21 @@
       const box = raw === null ? [] : JSON.parse(raw);
       const setup = Array.isArray(box);
       const legacy = setup && box.length > 0;
-      session = {raw, box, setup, pending};
+      session = {raw, box, setup, pending, tracking};
       expire();
       eraseVault.hidden = raw === null;
       eraseVault.disabled = false;
-      if (!pending && setup && !legacy)
+      if (!tracking && !pending && setup && !legacy)
         return say(vaultInfo, "Nothing saved yet. Choose Save securely after reflecting to create your vault.");
       if (!crypto.subtle) throw Error();
+      if (tracking && setup && !legacy) {
+        session.rows = [];
+        return showTracker(session);
+      }
       say(vaultInfo, (legacy ? "Older reflections are unencrypted. Close older tabs first. Protect all existing entries" +
         (pending ? " and save this one" : "") + ". " : "") +
         (setup ? "Choose a unique passphrase of at least 12 characters. There is no recovery if you forget it." :
-        "Enter your passphrase to " + (pending ? "save this reflection." : "open your history.")) +
+        "Enter your passphrase to " + (pending ? "save this reflection." : tracking ? "see your mood graph." : "open your history.")) +
         (pending ? " Saves text, results, feedback and available voice metrics, excluding audio." : ""));
       vaultForm.hidden = false;
       repeatLabel.hidden = repeatPhrase.disabled = !setup;
@@ -117,12 +124,38 @@
     }
   }
 
+  function showTracker(s) {
+    vaultForm.hidden = true;
+    say(vaultInfo, "One check-in a day, just for you. Your ratings stay in this browser, encrypted with your vault passphrase.");
+    Mood.show(tracker, s.rows, async (day, score, position) => {
+      if (session !== s || s.working) return false;
+      const rows = Mood.update(s.rows, day, score);
+      if (!s.key) {
+        s.firstMood = rows;
+        s.position = position;
+        tracker.replaceChildren();
+        say(vaultInfo, "Protect your first check-in. Choose a unique passphrase of at least 12 characters. This also protects saved reflections. There is no recovery if you forget it.");
+        vaultForm.hidden = repeatLabel.hidden = repeatPhrase.disabled = vaultAction.disabled = false;
+        say(vaultAction, "Create vault & save mood");
+        phrase.focus();
+        return false;
+      }
+      s.working = true;
+      say(vaultStatus, "");
+      try {
+        await write(s, rows);
+        return session === s;
+      } finally { s.working = false; }
+    }, s.position);
+  }
+
   function list(s) {
     vaultForm.hidden = true;
     items.replaceChildren();
     say(vaultInfo, "Select a reflection to read it. History locks after two minutes of inactivity.");
-    if (!s.rows.length) say(vaultInfo, "No saved reflections.");
+    if (!s.rows.some(r => !Mood.valid(r))) say(vaultInfo, "No saved reflections.");
     s.rows.forEach((row, index) => {
+      if (Mood.valid(row)) return;
       const line = document.createElement("div");
       line.append(btn(row.date + " · " + row.text.slice(0,42), () => {
         hist.close();
@@ -161,18 +194,21 @@
       vaultForm.reset();
       s.key = await job;
       const rows = s.setup ? s.box : JSON.parse(await decrypt(s.box, s.key));
-      if (!Array.isArray(rows) || !rows.every(r => typeof r?.text === "string" && r.r)) throw Error();
+      if (!Array.isArray(rows) || !rows.every(r => Mood.valid(r) || (typeof r?.text === "string" && r.r))) throw Error();
       if (session !== s) return;
       s.rows = rows;
       if (s.pending || s.setup) {
         writing = true;
-        await write(s, s.pending ? [s.pending, ...rows] : rows);
+        await write(s, s.firstMood || (s.pending ? [s.pending, ...rows] : rows));
       }
       if (session !== s) return;
       say(vaultStatus, "");
       if (s.pending) {
         hist.close();
         say(note, "Encrypted and saved in this browser.");
+      } else if (s.tracking) {
+        showTracker(s);
+        if (s.firstMood) say(vaultStatus, "Your first mood is saved.");
       } else list(s);
     } catch {
       if (session === s) say(vaultStatus, writing ?
@@ -185,10 +221,11 @@
 
   eraseVault.onclick = async () => {
     const s = session;
-    if (!s || s.working || !confirm("Permanently erase ALL saved reflections from this browser? This cannot be undone.")) return;
+    if (!s || s.working || !confirm("Permanently erase ALL saved reflections and mood check-ins from this browser? This cannot be undone.")) return;
     try { await replace(s, null); lockVault(); }
     catch { say(vaultStatus, "Cannot erase. Reopen History and try again."); }
   };
+  window.moodView = () => openVault(null, true);
   window.historyView = () => openVault(null);
   window.saveEntry = () => { if (entry) openVault(entry); };
   try {

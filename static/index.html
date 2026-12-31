@@ -12,6 +12,7 @@
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Bhavana 2.0 with its glowing orb, listening modes and voice input" />
 <meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/static/mood.css?v=1">
 <style>
   * {
     box-sizing: border-box;
@@ -503,6 +504,7 @@
   <section id="home">
     <h1>How are you <i>feeling</i> today?</h1>
     <p>Take your time. You can write or speak freely.</p>
+    <button class="moodLink" onclick="moodView()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17l6-7 5 4 8-10M15 4h6v6"/><path d="M13 19q3 4 7 0"/></svg>Mood tracker</button>
     <div class="modes" id="modes">
       <button class="chosen" data-mode="listen">Just listen</button
       ><button data-mode="understand">Help me understand</button
@@ -621,7 +623,7 @@
       <div class="actions">
         <button onclick="copyReport()">Copy</button
         ><button onclick="download()">Export PNG</button
-        ><button onclick="saveEntry()">Save securely</button>
+        ><button onclick="saveEntry()">Save securely</button><button class="moodLink" onclick="moodView()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17l6-7 5 4 8-10M15 4h6v6"/><path d="M13 19q3 4 7 0"/></svg>Mood tracker</button>
       </div>
     </article>
     <button style="margin: 20px auto" onclick="reset()">
@@ -643,6 +645,7 @@
     <li><h3>Write or record</h3><p>Type a thought or record up to 30 seconds. Stop &amp; send or the time limit sends audio to OpenAI for transcription. Discard cancels before upload. Check the transcript before continuing.</p></li>
     <li><h3>See how your words are interpreted</h3><p>Server-based MiniLM estimates one of six emotions. For a personalised reflection, enter your private code in Settings and select Use GPT. Bhavana then sends your text and available voice measurements to OpenAI. GPT considers 24 emotions, plus neutral and uncertain. If GPT is unavailable, MiniLM takes over.</p></li>
     <li><h3>Explore the evidence</h3><p>Open Explore your emotions to see the available detail. In GPT mode, select a moment to read the supporting words. Voice insights can show pitch, energy and pauses. Only you can say whether the interpretation fits.</p></li>
+    <li><h3>Track your mood</h3><p>Open Mood tracker, select a day and pick a face. Save one rating per day. Use the arrows to revisit earlier weeks. Gaps mean you skipped a day.</p></li>
     <li><h3>Decide what to keep</h3><p>Listen can send the reply to OpenAI for AI playback. You can switch to a browser voice in Settings. Reflections appear in History only when you save them in this browser with a passphrase.</p></li>
   </ol>
   <details><summary>Behind the scenes</summary><p>FastAPI handles requests. LangChain and Pydantic structure the GPT response. Bhavana checks each highlighted excerpt against the original passage. Librosa and Praat-Parselmouth measure sound on the server. The fine-tuned multilingual MiniLM runs on the CPU with ONNX Runtime.</p></details>
@@ -700,6 +703,7 @@
   <p><strong>Before you reflect</strong> · Text goes to Bhavana’s server on Vercel for analysis, including when you use MiniLM. Avoid names or details you don’t want processed.</p>
   <p><strong>Optional services</strong> · GPT sends text and available voice metrics to OpenAI. Rewrites send your text. Recording sends audio for transcription when you stop and send or reach 30 seconds. AI playback sends reply text. Browser voices may use your device provider.</p>
   <p>Hosting and AI providers may retain request data under their policies. See <a href="https://openai.com/enterprise-privacy/" target="_blank" rel="noreferrer">OpenAI privacy</a> and <a href="https://vercel.com/legal/privacy-policy" target="_blank" rel="noreferrer">Vercel privacy</a>.</p>
+  <p><strong>Mood tracker</strong> · Your chosen rating and calendar date stay encrypted alongside your reflections in this browser. Mood check-ins do not use AI. Select a day to change or remove it. Erasing the vault removes all check-ins and reflections.</p>
   <p><strong>Saved history</strong> · Only Save securely adds a reflection. This browser encrypts text, results, feedback and available voice measurements with your passphrase. Audio is excluded. Older entries remain readable in browser storage until you protect or delete them. Close older Bhavana tabs before upgrading.</p>
   <p>History stays in this browser profile on this site. Clearing site data or losing your passphrase can permanently remove access. Delete individual entries in History or erase the vault. Copies and downloads are outside the vault. Protect your screen while reading.</p>
   <p><strong>Usage</strong> · The public demo uses a daily visitor cookie and temporary Redis counters with hashed browser and network identifiers. Quotas reset at 05:30 IST. People on the same network share limits. Paid attempts can count even if the provider fails.</p>
@@ -715,9 +719,11 @@
     <button class="primary" id="vaultAction">Unlock</button>
   </form>
   <small id="vaultStatus" role="status"></small>
+  <div id="tracker"></div>
   <div id="items"></div>
   <button id="eraseVault" hidden>Erase vault</button>
 </dialog>
 <script src="/static/app.js?v=vault1"></script>
-<script src="/static/vault.js?v=1"></script>
+<script src="/static/mood.js?v=1"></script>
+<script src="/static/vault.js?v=2"></script>
 <script src="/static/orb.js"></script>

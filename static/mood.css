@@ -1,0 +1,30 @@
+#home .moodLink{margin:-10px auto 22px}
+.moodLink{color:#e0d6ff;border-color:#c4acff55;background:linear-gradient(115deg,#a797f71c,#ef9ec411);gap:9px}
+.moodLink svg{color:#ffb3d2}
+#hist.tracking{width:min(552px,95vw);background:radial-gradient(ellipse at top right,#332948,transparent 58%),#17172e;padding:clamp(14px,4vw,24px)}
+#hist.tracking #vaultInfo{font-size:14px;color:#cec8e2}
+#tracker:empty{display:none}
+#tracker button{margin:0}
+#tracker button:disabled{opacity:.45;cursor:default}
+.moodHead,.moodActions{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:14px}
+.moodHead button{padding:6px 12px}
+.moodHead:first-child button{font-size:23px;line-height:1}
+.moodPlot{display:grid;grid-template-columns:24px repeat(7,minmax(0,1fr));padding:8px 4px;margin:10px 0;background:#0d0e2355;border-radius:19px}
+.moodScale{display:grid;grid-template-rows:repeat(5,32px);justify-items:center;padding-top:4px}
+.moodScale svg{width:20px;height:20px}
+#tracker .moodDay{position:relative;height:207px;padding:0;display:flex;flex-direction:column;gap:3px;justify-content:end;padding-bottom:7px;border:none;border-radius:14px;color:#c0bdd7;font-size:12px;background:transparent}
+#tracker .moodDay:before{content:"";position:absolute;inset:14px 0 auto;height:130px;background:repeating-linear-gradient(#eeeaff20 0 1px,transparent 1px 32px)}
+#tracker .moodDay:is([aria-pressed=true],:hover){background:#bca5ff21;color:white}
+.moodDay .dateNum{font-weight:bold;font-size:14px}
+.moodDay svg{position:absolute;left:50%;width:100%;height:160px;top:0;overflow:visible;pointer-events:none}
+.moodPoint{position:absolute;left:50%;width:13px;height:13px;transform:translate(-50%,-50%);border:2px solid #19152f;border-radius:50%;box-shadow:0 0 0 4px #ffffff19;z-index:1}
+#tracker h3{font:normal 22px Georgia;margin:18px 0 12px}
+.moodChoices{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+#tracker .moodChoices button{display:flex;flex-direction:column;padding:10px 0;gap:6px;font-size:12px;border-radius:15px}
+.moodChoices svg{width:36px;height:36px;color:var(--face);transition:transform .22s}
+#tracker .moodChoices button[aria-pressed=true]{border-color:var(--face);color:var(--face);background:#ffffff0d}
+.moodChoices button:is(:hover,[aria-pressed=true]) svg{transform:translateY(-3px) rotate(-7deg)}
+.moodActions{margin:14px 0 5px}
+.moodActions .primary{flex:1}
+#hist.tracking #eraseVault{display:none}
+@media(max-width:370px){#tracker .moodChoices button{font-size:11px}.moodChoices svg{width:30px}}
