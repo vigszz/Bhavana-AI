@@ -474,7 +474,7 @@
 #policy a{color:#c9baff}
 [hidden]{display:none!important}
 </style>
-<link rel="stylesheet" href="/static/motion.css?v=2">
+<link rel="stylesheet" href="/static/motion.css?v=3">
 <div class="night" aria-hidden="true"><div class="aurora"></div><canvas id="horizon"></canvas></div>
 <header>
   <b
@@ -504,7 +504,10 @@
 <canvas aria-hidden="true" id="sky"></canvas>
 <main>
   <section id="home">
-    <h1>How are you <i>feeling</i> today?</h1>
+    <div class="salutation">
+      <div id="greeting" aria-hidden="true">Welcome to <i>Bhavana</i></div>
+      <h1>How are you <i>feeling</i> today?</h1>
+    </div>
     <p>Take your time. You can write or speak freely.</p>
     <button class="moodLink" onclick="moodView()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17l6-7 5 4 8-10M15 4h6v6"/><path d="M13 19q3 4 7 0"/></svg>Mood tracker</button>
     <div class="modes" id="modes">
@@ -531,20 +534,17 @@
         </button>
       </div>
       <div class="opts">
-        <label
-          ><input
-            type="checkbox"
-            id="cloud"
-            style="width: 16px; height: 16px; vertical-align: middle"
-          />
-          Use GPT for a thoughtful response · sends text and voice metrics to
-          OpenAI</label
-        ><button id="cancelRec" hidden onclick="cancelRecording()">
+        <label class="cloudOption">
+          <input type="checkbox" id="cloud" aria-describedby="cloudHelp" />
+          <span>Use GPT for a thoughtful response</span>
+        </label>
+        <small id="cloudHelp">Sends your text and available voice metrics to OpenAI.</small>
+        <button id="cancelRec" hidden onclick="cancelRecording()">
           Discard
         </button>
       </div>
       <button id="allowance" hidden onclick="prefs.showModal();usage()" aria-live="polite">Check daily limits</button>
-      <small>MiniLM processes text on Bhavana’s server. History stays in this browser.</small>
+      <small class="localInfo">MiniLM runs on Bhavana’s server. History stays in this browser.</small>
       <div id="clipInfo"></div>
     </article>
     <div id="examples">
@@ -636,7 +636,7 @@
   <small id="note" role="status"></small>
   <footer class="signature">Designed &amp; built by <strong>Vighnesh Sarmalkar</strong>
     <button onclick="policy.showModal()">Privacy &amp; data</button>
-    <button onclick="document.getElementById('guide').showModal()">How it works ↗</button>
+    <button onclick="document.getElementById('guide').showModal()">How it works</button>
   </footer>
 </main>
 <dialog id="guide" aria-labelledby="guideTitle">
@@ -727,8 +727,8 @@
   <div id="items"></div>
   <button id="eraseVault" hidden>Erase vault</button>
 </dialog>
-<script src="/static/app.js?v=motion1"></script>
+<script src="/static/app.js?v=aligned3"></script>
 <script src="/static/mood.js?v=2"></script>
 <script src="/static/vault.js?v=3"></script>
-<script src="/static/orb.js?v=dawn2"></script>
+<script src="/static/orb.js?v=greeting3"></script>
 

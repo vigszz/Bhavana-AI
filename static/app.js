@@ -131,7 +131,14 @@ async function usage() {
       else if (a.analysis_budget_low) lines.unshift("Shared GPT budget used · MiniLM is available.");
       else if (a.retry_after) lines.unshift("Network busy · Try again in a minute.");
       lines.push("Daily limits reset at 05:30 IST.");
-      return say(meter, lines.join("\n"));
+      meter.replaceChildren();
+      for (const line of lines) {
+        const [name, count] = line.split("   ");
+        const row = node("span", "usageLine", name);
+        if (count) row.append(node("span", "usageCount", count));
+        meter.append(row);
+      }
+      return;
     }
     say(meter,[
       `GPT analyses  ${a.analyses} / ${a.analysis_limit} · ${a.analyses_left} left`,

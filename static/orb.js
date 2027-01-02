@@ -21,13 +21,26 @@
   const key = "bhavana-welcome";
   try {
     welcome.checked = localStorage.getItem(key) === "yes";
-    if (welcome.checked) document.querySelector("#home>p").textContent =
-      "Welcome back. Take your time, I’m listening.";
+    if (welcome.checked) document.getElementById("greeting").textContent = "Welcome back";
     welcome.onchange = () => {
       if (welcome.checked) localStorage.setItem(key,"yes");
       else localStorage.removeItem(key);
     };
   } catch { welcome.disabled = true; }
+  // The greeting shares the heading footprint, never blocks input or replays on reset.
+  const greeting = document.getElementById("greeting");
+  const intro = greeting.parentElement;
+  function dismissIntro() {
+    intro.classList.remove("arriving");
+    document.removeEventListener("pointerdown", dismissIntro);
+    document.removeEventListener("keydown", dismissIntro);
+  }
+  if (!motion.checked && !preference.matches) {
+    intro.classList.add("arriving");
+    document.addEventListener("pointerdown", dismissIntro);
+    document.addEventListener("keydown", dismissIntro);
+    setTimeout(dismissIntro, 2500);
+  }
   if ("IntersectionObserver" in window) {
     new IntersectionObserver(entries => {
       visible = entries.some(e => e.isIntersecting);
