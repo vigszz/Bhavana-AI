@@ -114,6 +114,11 @@ async def timings(request, call_next):
     return response
 
 
+@app.get("/sw.js", include_in_schema=False)
+def service_worker():
+    return Response((STATIC / "sw.js").read_text(encoding="utf-8"), media_type="application/javascript")
+
+
 @app.get("/static/index.html", include_in_schema=False)
 def redirect_index():
     return RedirectResponse("/")
@@ -307,3 +312,4 @@ def usage(x_demo_code: str = Header("")):
         return {**ai.meter(), "configured": bool(os.getenv("OPENAI_API_KEY"))}
     ai.authorize(x_demo_code)
     return ai.meter()
+

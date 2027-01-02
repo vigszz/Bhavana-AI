@@ -1,0 +1,113 @@
+header{background:linear-gradient(#0e0d2188,transparent);backdrop-filter:blur(9px)}
+header nav{padding:4px;border:1px solid #e9dfff20;border-radius:32px;background:#ffffff05}
+header nav button{border-color:transparent;background:transparent}
+button:hover:enabled{border-color:#d5c2ff88}
+#home .shortcuts,.rail,#flow,.calendar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center}
+#home .shortcuts{margin:0 auto 17px}
+#home .shortcuts button{margin:0;font-size:13px;padding:10px 15px}
+#tour,#behind{color:#a0e4dc;border-color:#99efdb50}
+#behind,#rest button,#studio .primary{margin:12px auto;display:flex}
+#home .opts #cloud{width:39px;height:23px;border-radius:24px;background:#43415e}
+#home .opts #cloud:before{border:0;border-radius:50%;width:15px;height:15px;background:white;transform:translateX(-8px);transition:transform .22s ease}
+#home .opts #cloud:checked{background:#c5adff}
+#home .opts #cloud:checked:before{transform:translateX(8px);background:#2c2051}
+#home #cloudHelp,#home .localInfo,#home #allowance{margin-left:50px}
+#mic.recording svg{border-radius:50%;animation:ring 1.6s ease-out infinite}
+@keyframes ring{from{box-shadow:0 0 0 0 #74ffe376}to{box-shadow:0 0 0 11px transparent}}
+#submitBtn:disabled,#rewriteBtn:disabled{animation:glide 2s linear infinite}
+body.reflecting #words{background:linear-gradient(100deg,transparent 15%,#dad0ff15 45%,transparent 75%) 0 0/200% 100%;animation:glide 2s linear infinite}
+.tagline{font:italic 19px Georgia;color:#d0c6ec;margin:26px auto 14px}
+select{border:1px solid #b1a9dc55;border-radius:13px;padding:10px 28px 10px 12px;font:14px Arial;
+  appearance:none;background:#242039 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8'%3E%3Cpath d='M1 1l6 6 6-6' stroke='%23c1aaff' stroke-width='2' fill='none'/%3E%3C/svg%3E") no-repeat right 9px center;color:#eeeaff}
+#studio{width:min(580px,94vw);max-height:88dvh;background:linear-gradient(130deg,#272043,#101428)}
+#studio h2,#rest h2{font:34px Georgia;margin:20px 0;text-align:center}
+#studio p,#rest p{color:#c6c2dd;margin:14px auto}
+#studio .rail button,#flow button{font-size:13px;padding:10px 13px}
+#studio [aria-pressed=true]{color:#211831;background:#c6b6ff}
+#studio section{margin:18px auto;animation:riseIn .36s}
+#studio footer{border-top:1px solid #ffffff24;padding-top:14px;text-align:center;font-size:14px}
+#studio a{color:#a3eadd}
+#sample{width:100%}
+#story{border-left:2px solid #9bdacf;padding:6px 15px;margin:18px 0;font:21px/1.4 Georgia}
+#flow{flex-direction:column;color:#a7deec}
+#studio table{width:100%;text-align:left;font-size:14px}
+#studio td,#studio th{padding:10px 4px;border-bottom:1px solid #bbb5dd33}
+#sampleBody h3,#result details[open]>:not(summary){animation:riseIn .35s}
+#rest{text-align:center}
+.breathOrb{width:145px;aspect-ratio:1;border-radius:50%;margin:48px auto;background:radial-gradient(circle at 35% 30%,#cef6fd,#9278e1 55%,#312154);box-shadow:0 0 60px #9078db99}
+#rest[open] .breathOrb{animation:breathe 8s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(.66)}50%{transform:scale(1.2)}}
+#exitFocus{position:fixed;right:14px;top:14px;z-index:4;background:#201b3a}
+.focused :is(header,.shortcuts,#examples,.signature,.tagline,#behind){display:none!important}
+.focused main{margin:0 auto;padding-top:320px}
+#tracker .calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+#tracker .calendar button{font-size:13px;padding:6px;min-height:32px;display:flex;margin:0;border-radius:10px}
+#tracker .calendar [aria-pressed=true]{outline:2px solid #e4ccff;outline-offset:1px}
+#tracker .checkin{margin:14px auto}
+#tracker .journal,#tracker .feeling{border:1px solid #a6a4d344;background:#121329;border-radius:14px;margin:5px auto;padding:11px;color:#fff;font:15px/1.5 Arial;width:100%}
+#tracker .journal{height:90px;resize:vertical}
+#tracker .journal:focus{outline:2px solid #c6b6ff}
+#tracker .checkin p{font-size:14px;color:#e1d9ff}
+#tracker .checkin button{font-size:13px;margin-top:8px}
+#result summary{padding-block:6px}
+#result details[open] summary{color:var(--accent)}
+.night:before,.night:after{content:"";position:absolute;inset:0;pointer-events:none;transition:background-color 1.6s,opacity 1.6s}
+body[data-time=morning] .night:before{background-color:#ffaf7620}
+body[data-time=day] .night:before{background-color:#65b4fb1c}
+body[data-time=evening] .night:before{background-color:#d8689220}
+body[data-scene=joy] .night:before{background-color:#ffa14a55}
+body[data-scene=anger] .night:before{background-color:#ff725535;animation:cool 12s forwards}
+@keyframes cool{to{background-color:#7764ab40}}
+body[data-scene=fear] .night:before{background-color:#a575f74d}
+body[data-scene=relief] .night:before{background-color:#3ed7c549}
+body[data-scene=love] .night:before{background-color:#e164a554}
+body[data-scene=surprise] .night:before{background-color:#6feaff38}
+.night:after{opacity:0}
+body[data-scene=sadness] .night:after{opacity:.55;background:linear-gradient(105deg,transparent 49%,#afd4ff50 50%,transparent 51%) 0 0/76px 32px repeat-x;animation:rain 4s linear infinite}
+@keyframes rain{from{transform:translateY(-40px)}to{transform:translateY(100%)}}
+body[data-scene=joy] .night:after,body[data-scene=fear] .night:after{opacity:1;background:radial-gradient(circle at 85% 24%,#fff6dcb3 0 2%,#ffd49a44 2.2%,transparent 14%)}
+body[data-scene=fear] .night:after{background:radial-gradient(circle at 84% 24%,#f7dfff 0 1.6%,#dfacff44 1.8%,transparent 10%)}
+[data-theme=light] .night{background:#ecedff}
+[data-theme=light] #horizon{opacity:.17}
+[data-theme=light] .aurora{opacity:.38}
+[data-theme=light] header{background:#ffffff54}
+[data-theme=light] :is(header,main){color:#1c1c3b}
+[data-theme=light] :is(header,main) :is(p,button,small,summary,textarea,strong,i,label,span,output,#analysis,#note,#localNotice,#examples,.signature,.metric,.metric div,.plot,.plot h3,#answer,#why,#voiceStats,#quote,#applied){color:#302958!important}
+[data-theme=light] #words::placeholder{color:#5d5973}
+[data-theme=light] :is(header,main) button{background:#ffffff89;border-color:#49457655}
+[data-theme=light] main :is(.primary,.chosen){background:#cabafa}
+[data-theme=light] main :is(article,.plot,.metric,#localNotice){background:#fffffff0;border-color:#5c4f9544}
+[data-theme=light] main :is(.opts,details){border-color:#51437638}
+[data-theme=light] main #correction{background:white!important;color:#21183f!important}
+[data-theme=light] main .dot{background:#5c4589}
+[data-theme=light] main .moodLink svg,[data-theme=light] header svg,[data-theme=light] #mic svg{color:#6547a2!important}
+@media(max-width:600px){
+ header{padding:12px 3%}header b{font-size:24px;gap:4px}header b svg{width:28px}
+ header nav{padding:1px;gap:0}
+ #home .shortcuts{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+ #home .shortcuts button{padding:9px 4px}
+ #studio .rail button{padding:8px;font-size:12px}
+ .focused main{padding-top:280px}
+}
+@media(forced-colors:active){#home .opts #cloud{appearance:auto;width:22px}}
+@media(prefers-reduced-motion:reduce){body *,body *::before,body *::after{animation:none!important;transition:none!important}}
+#tracker .monthPlot .dateNum{white-space:nowrap;overflow-wrap:normal;flex:none}
+#tracker .monthPlot .moodDay:disabled{opacity:.55}
+body[data-theme=light]{background:#ebeaff!important}
+body[data-theme=light] main .tagline{color:#493979!important}
+body[data-theme=light] main .trace{color:#644cb3}
+body[data-theme=light] main mark{color:#201636;background:#d3c5ff}
+body[data-theme=light] .night:after{opacity:.24}
+body[data-scene=sadness] .night:after{
+  background:linear-gradient(105deg,transparent 49%,#afd4ff65 50%,transparent 51%) 0 0/73px 45px,
+             linear-gradient(105deg,transparent 49%,#93aeea40 50%,transparent 51%) 10px 55px/111px 82px;
+  animation:shower 6s linear infinite;mask-image:linear-gradient(90deg,black,transparent 43%,transparent 57%,black)
+}
+@keyframes shower{to{background-position:0 450px,10px 793px}}
+#tracker input.feeling{box-sizing:border-box}
+#tracker .checkin{overflow-wrap:anywhere}
+#studio .rail button{flex:1}
+#studio .rail{gap:5px}
+#studio .rail button{padding-inline:8px}
+#tracker .calendar button:disabled{opacity:.4;cursor:default}
+@media(max-width:360px){header nav button{padding:7px}#studio{padding:14px}}

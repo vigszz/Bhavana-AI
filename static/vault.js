@@ -126,10 +126,10 @@
 
   function showTracker(s) {
     vaultForm.hidden = true;
-    say(vaultInfo, "One check-in per day, encrypted in this browser. Revisit past months with the arrows. Blank days have no rating.");
-    Mood.show(tracker, s.rows, async (day, score, position) => {
+    say(vaultInfo, "One rating and optional note per day, encrypted in this browser. Save before changing dates. Revisit past months with the arrows. Blank days have no rating.");
+    Mood.show(tracker, s.rows, async (day, score, position, details) => {
       if (session !== s || s.working) return false;
-      const rows = Mood.update(s.rows, day, score);
+      const rows = Mood.update(s.rows, day, score, details);
       if (!s.key) {
         s.firstMood = rows;
         s.position = position;
@@ -233,3 +233,4 @@
       say(note, "Older history is unencrypted. Open History to protect it.");
   } catch { /* Storage may be disabled. Analysis still works. */ }
 })();
+

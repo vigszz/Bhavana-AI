@@ -1,7 +1,7 @@
 <!doctype html><html lang="en" data-public="false"><meta charset="utf-8" /><meta
   name="viewport"
   content="width=device-width, initial-scale=1"
-/><link rel="icon" type="image/svg+xml" sizes="any" href="/static/bhavana.svg" />
+/><link rel="manifest" href="/static/app.webmanifest"><meta name="theme-color" content="#16132f"><link rel="apple-touch-icon" href="/static/icon192.png"><link rel="icon" type="image/svg+xml" sizes="any" href="/static/bhavana.svg" />
 <title>Bhavana · A space to reflect</title>
 <meta property="og:title" content="Bhavana 2.0 · Emotion analysis from text and voice" />
 <meta property="og:type" content="website" />
@@ -475,6 +475,7 @@
 [hidden]{display:none!important}
 </style>
 <link rel="stylesheet" href="/static/motion.css?v=3">
+<link rel="stylesheet" href="/static/studio.css?v=1">
 <div class="night" aria-hidden="true"><div class="aurora"></div><canvas id="horizon"></canvas></div>
 <header>
   <b
@@ -509,7 +510,7 @@
       <h1>How are you <i>feeling</i> today?</h1>
     </div>
     <p>Take your time. You can write or speak freely.</p>
-    <button class="moodLink" onclick="moodView()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17l6-7 5 4 8-10M15 4h6v6"/><path d="M13 19q3 4 7 0"/></svg>Mood tracker</button>
+    <div class="shortcuts"><button id="tour" title="Explore a free example">Guided demo</button><button class="moodLink" onclick="moodView()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17l6-7 5 4 8-10M15 4h6v6"/><path d="M13 19q3 4 7 0"/></svg>Mood tracker</button><button id="breathe">Take a moment</button><button id="focusMode" title="Hide extra controls · Esc to exit">Focus</button></div>
     <div class="modes" id="modes">
       <button class="chosen" data-mode="listen">Just listen</button
       ><button data-mode="understand">Help me understand</button
@@ -535,7 +536,7 @@
       </div>
       <div class="opts">
         <label class="cloudOption">
-          <input type="checkbox" id="cloud" aria-describedby="cloudHelp" />
+          <input type="checkbox" id="cloud" role="switch" aria-describedby="cloudHelp" />
           <span>Use GPT for a thoughtful response</span>
         </label>
         <small id="cloudHelp">Sends your text and available voice metrics to OpenAI.</small>
@@ -569,9 +570,9 @@
       </div>
       <small id="voiceNotice"></small>
       <details id="more">
-        <summary>Explore your emotions</summary>
+        <summary>What I noticed</summary>
         <div id="analysis"></div>
-        <div id="chart"></div>
+        </details><details id="journey"><summary>Your emotional journey</summary><div id="chart"></div>
         <div class="actions" id="moments"></div>
         <div id="quote"></div>
         <small id="why"></small>
@@ -581,7 +582,7 @@
         <div id="voiceStats"></div>
       </details>
       <details id="rewritePanel">
-        <summary>Find another way to say it</summary>
+        <summary>Express it differently</summary>
         <div class="actions">
           <select id="tone" aria-label="Rewrite tone">
             <option>calm</option>
@@ -634,11 +635,46 @@
     </button>
   </section>
   <small id="note" role="status"></small>
-  <footer class="signature">Designed &amp; built by <strong>Vighnesh Sarmalkar</strong>
+  <p class="tagline">A little space for everything you feel.</p><button id="behind">Behind Bhavana</button><footer class="signature">Designed &amp; built by <strong>Vighnesh Sarmalkar</strong>
     <button onclick="policy.showModal()">Privacy &amp; data</button>
     <button onclick="document.getElementById('guide').showModal()">How it works</button>
   </footer>
 </main>
+<dialog id="studio" aria-labelledby="studioTitle">
+  <div class="row"><small>BHAVANA 2.0</small><button onclick="this.closest('dialog').close()">Close ×</button></div>
+  <h2 id="studioTitle">Behind Bhavana</h2>
+  <div class="rail" id="tourTabs"><button>Guided demo</button><button>Architecture</button><button>Evaluation</button></div>
+  <section id="walk">
+    <p>Prepared examples · no audio upload or AI calls</p>
+    <select id="sample" aria-label="Demo story"><option value="0">A small win</option><option value="1">A cancelled order</option><option value="2">Hinglish · the interview</option></select>
+    <blockquote id="story"></blockquote>
+    <div id="steps" class="rail"></div>
+    <div id="sampleBody" aria-live="polite"></div>
+    <button class="primary" id="advance">Next</button>
+  </section>
+  <section hidden>
+    <p>Choose a stage to explore what happens to your data.</p>
+    <div id="flow"><button>Text or voice</button> ↓ <button>FastAPI</button> ↓
+      <div class="rail"><button>GPT + LangChain</button><button>MiniLM</button></div>
+      ↓ <button>Reflection &amp; vault</button></div>
+    <p id="explain" aria-live="polite"></p>
+  </section>
+  <section hidden>
+    <h3>Six-label classification accuracy</h3>
+    <table><thead><tr><th>Model</th><th>English<br>2,000 texts</th><th>Challenge<br>350 texts</th></tr></thead>
+    <tbody><tr><td>BiGRU</td><td>91.70%</td><td>52.57%</td></tr><tr><td>MiniLM</td><td>92.85%</td><td>75.14%</td></tr></tbody></table>
+    <p>These tests compare two classifiers. The challenge includes mixed feelings, sarcasm and multilingual examples. GPT, speech and emotional understanding were not scored. MiniLM still struggles with sarcasm.</p>
+    <a href="https://github.com/vigszz/Bhavana-AI/tree/main/evaluation" target="_blank" rel="noopener">Inspect evaluation files</a>
+  </section>
+  <footer><a href="https://github.com/vigszz/Bhavana-AI" target="_blank" rel="noopener">Source on GitHub</a> · <a href="https://github.com/vigszz" target="_blank" rel="noopener">Vighnesh Sarmalkar</a></footer>
+</dialog>
+<dialog id="rest" aria-labelledby="restTitle">
+  <h2 id="restTitle">Take a moment</h2>
+  <div class="breathOrb" aria-hidden="true"></div><h3 id="cue" aria-live="polite">Breathe in</h3>
+  <p>Follow the rhythm if it feels comfortable, or breathe at your own pace.</p>
+  <button onclick="this.closest('dialog').close()">Finish</button>
+</dialog>
+<button hidden id="exitFocus">Exit focus ×</button>
 <dialog id="guide" aria-labelledby="guideTitle">
   <div class="row"><small>Bhavana 2.0</small><button onclick="this.closest('dialog').close()">Close ×</button></div>
   <h2 id="guideTitle">How Bhavana works</h2>
@@ -646,8 +682,8 @@
   <ol>
     <li><h3>Choose what you need</h3><p>With GPT enabled, choose Just listen for acknowledgement, Help me understand to explore what you feel, or Help me move forward for a practical next step.</p></li>
     <li><h3>Write or record</h3><p>Type a thought or record up to 30 seconds. Stop &amp; send or the time limit sends audio to OpenAI for transcription. Discard cancels before upload. Check the transcript before continuing.</p></li>
-    <li><h3>See how your words are interpreted</h3><p>Server-based MiniLM estimates one of six emotions. For a personalised reflection, enter your private code in Settings and select Use GPT. Bhavana then sends your text and available voice measurements to OpenAI. GPT considers 24 emotions, plus neutral and uncertain. If GPT is unavailable, MiniLM takes over.</p></li>
-    <li><h3>Explore the evidence</h3><p>Open Explore your emotions to see the available detail. In GPT mode, select a moment to read the supporting words. Voice insights can show pitch, energy and pauses. Only you can say whether the interpretation fits.</p></li>
+    <li><h3>See how your words are interpreted</h3><p>Server-based MiniLM estimates one of six emotions. For a personalised reflection, select Use GPT (private deployments also require a code). Bhavana then sends your text and available voice measurements to OpenAI. GPT considers 24 emotions, plus neutral and uncertain. If GPT is unavailable, MiniLM takes over.</p></li>
+    <li><h3>Explore the evidence</h3><p>Open What I noticed or Your emotional journey to see the available detail. In GPT mode, select a moment to read the supporting words. Voice insights can show pitch, energy and pauses. Only you can say whether the interpretation fits.</p></li>
     <li><h3>Track your mood</h3><p>Open Mood tracker, select a day and pick a face. Save one rating per day. Switch between Month and Week. Use the arrows to revisit earlier months or weeks. Pick a date from the list to see or edit its rating. Gaps mean no mood was recorded.</p></li>
     <li><h3>Decide what to keep</h3><p>Listen can send the reply to OpenAI for AI playback. You can switch to a browser voice in Settings. Reflections appear in History only when you save them in this browser with a passphrase.</p></li>
   </ol>
@@ -698,7 +734,14 @@
   >
   <label><input type="checkbox" id="motion" /> Reduce motion</label>
   <label><input type="checkbox" id="welcome" /> Welcome me back on this browser</label>
-  <button onclick="usage()">Check usage</button><small id="meter" role="status"></small
+  <details id="personal"><summary>Appearance &amp; sound</summary>
+    <label>Theme<select id="theme"><option value="night">Midnight</option><option value="light">Soft daylight</option></select></label>
+    <label>First name (optional)<input autocomplete="off" id="nickname" maxlength="32" placeholder="First name"></label>
+    <small>If you save a name it stays unencrypted on this browser. Clear and save to remove it.</small>
+    <button id="saveName">Save name</button><small role="status" id="nameStatus"></small>
+    <button id="sound" aria-pressed="false">Play soft rain</button><small id="soundStatus">Off by default. Stops when you record or leave the tab.</small>
+    <button id="installApp">Install Bhavana</button><small id="installHelp"></small>
+  </details><button onclick="usage()">Check usage</button><small id="meter" role="status"></small
   ><button class="primary" onclick="prefs.close()">Done</button>
 </dialog>
 <dialog id="policy" aria-labelledby="privacyTitle">
@@ -707,7 +750,8 @@
   <p><strong>Before you reflect</strong> · Text goes to Bhavana’s server on Vercel for analysis, including when you use MiniLM. Avoid names or details you don’t want processed.</p>
   <p><strong>Optional services</strong> · GPT sends text and available voice metrics to OpenAI. Rewrites send your text. Recording sends audio for transcription when you stop and send or reach 30 seconds. AI playback sends reply text. Browser voices may use your device provider.</p>
   <p>Hosting and AI providers may retain request data under their policies. See <a href="https://openai.com/enterprise-privacy/" target="_blank" rel="noreferrer">OpenAI privacy</a> and <a href="https://vercel.com/legal/privacy-policy" target="_blank" rel="noreferrer">Vercel privacy</a>.</p>
-  <p><strong>Mood tracker</strong> · Your chosen rating and calendar date stay encrypted alongside your reflections in this browser. Mood check-ins do not use AI. They stay available across months in the same browser profile. Clearing site data or losing your passphrase removes access. Select a day to change or remove it. Erasing the vault removes all check-ins and reflections.</p>
+  <p><strong>Preferences</strong> · An optional name, theme and welcome preference stay in ordinary browser storage outside the vault. Leave the name blank on shared devices.</p>
+  <p><strong>Mood tracker</strong> · Your chosen rating, optional feeling, journal note and date stay encrypted alongside your reflections in this browser. Mood check-ins do not use AI. They stay available across months in the same browser profile. Clearing site data or losing your passphrase removes access. Select a day to change or remove it. Erasing the vault removes all check-ins and reflections.</p>
   <p><strong>Saved history</strong> · Only Save securely adds a reflection. This browser encrypts text, results, feedback and available voice measurements with your passphrase. Audio is excluded. Older entries remain readable in browser storage until you protect or delete them. Close older Bhavana tabs before upgrading.</p>
   <p>History stays in this browser profile on this site. Clearing site data or losing your passphrase can permanently remove access. Delete individual entries in History or erase the vault. Copies and downloads are outside the vault. Protect your screen while reading.</p>
   <p><strong>Usage</strong> · The public demo uses a daily visitor cookie and temporary Redis counters with hashed browser and network identifiers. Quotas reset at 05:30 IST. People on the same network share limits. Paid attempts can count even if the provider fails.</p>
@@ -727,8 +771,9 @@
   <div id="items"></div>
   <button id="eraseVault" hidden>Erase vault</button>
 </dialog>
-<script src="/static/app.js?v=aligned3"></script>
-<script src="/static/mood.js?v=2"></script>
-<script src="/static/vault.js?v=3"></script>
-<script src="/static/orb.js?v=greeting3"></script>
+<script src="/static/app.js?v=studio1"></script>
+<script src="/static/mood.js?v=studio1"></script>
+<script src="/static/vault.js?v=studio1"></script>
+<script src="/static/orb.js?v=studio1"></script>
+<script src="/static/studio.js?v=1"></script>
 

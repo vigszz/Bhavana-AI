@@ -15,9 +15,9 @@ const Mood = (() => {
   }
   const valid = r => r?.kind === "mood" && /^\d{4}-\d{2}-\d{2}$/.test(r.day) &&
     Number.isInteger(r.score) && r.score >= 1 && r.score <= 5;
-  const update = (rows, day, score) => {
+  const update = (rows, day, score, details = {}) => {
     const next = rows.filter(r => !(valid(r) && r.day === day));
-    if (score) next.push({kind:"mood", day, score});
+    if (score) next.push({kind:"mood", day, score, journal:details.journal||"", feeling:details.feeling||""});
     return next;
   };
   const format = (d, options = {day:"numeric", month:"short"}) =>
@@ -159,14 +159,16 @@ const Mood = (() => {
       async function commit(score) {
         if (working) return;
         working=true;
+        journal.disabled=feeling.disabled=true;
         say(status,"Saving…");
         try {
-          if (!await save(day,score,{offset,selected,monthly})) return;
+          if (!await save(day,score,{offset,selected,monthly},{journal:journal.value.trim(),feeling:feeling.value.trim()})) return;
+          rows=update(rows,day,score,{journal:journal.value.trim(),feeling:feeling.value.trim()});
           if (score) ratings.set(day,score);
           else ratings.delete(day);
           draw(score ? "Saved securely in this browser." : "Check-in removed.");
         } catch { say(status,"Could not save. Reopen the tracker and try again."); }
-        finally { working=false; }
+        finally { journal.disabled=feeling.disabled=working=false; }
       }
       const submit = make(current ? "Update mood" : "Save mood",()=>commit(choice),"primary");
       submit.disabled=true;
@@ -174,7 +176,7 @@ const Mood = (() => {
         const b=make("",()=>{
           choice=i+1;
           Array.from(choices.children).forEach((el,j)=>el.setAttribute("aria-pressed",String(j===i)));
-          submit.disabled=choice===current;
+          changed();
           say(status,"");
         });
         b.style.setProperty("--face",colors[i]);
@@ -184,11 +186,82 @@ const Mood = (() => {
       });
       actions.append(submit);
       if(current) actions.append(make("Remove",()=>{
-        if(confirm("Remove the check-in for "+format(dates[selected])+"?")) return commit(null);
+        if(confirm("Remove the check-in and its journal note for "+format(dates[selected])+"?")) return commit(null);
       }));
-      root.append(head,plot,summary,title,choices,actions,status);
+      root.append(head,plot,summary);
+      // Keep personal check-ins distinct from model interpretations.
+      const saved = rows.find(r=>valid(r)&&r.day===day);
+      const journal=node("textarea","journal");
+      journal.placeholder="A private note about this day…";
+      journal.setAttribute("aria-label","Private journal note");
+      journal.maxLength=1200;
+      journal.value=saved?.journal||"";
+      const feeling=node("input","feeling");
+      feeling.placeholder="Name a feeling (optional)";
+      feeling.setAttribute("aria-label","Your own feeling");
+      feeling.maxLength=32;
+      feeling.value=saved?.feeling||"";
+      function changed(){
+        submit.disabled=!choice||(choice===current && journal.value===(saved?.journal||"") && feeling.value===(saved?.feeling||""));
+      }
+      journal.oninput=feeling.oninput=changed;
+      const insights=node("section","checkin");
+      const counts=new Map();
+      for(const r of rows){
+        if(!valid(r)||!r.feeling||!dates.some(d=>dayKey(d)===r.day))continue;
+        const name=r.feeling.toLowerCase();
+        counts.set(name,(counts.get(name)||0)+1);
+      }
+      const top=[...counts].sort((a,b)=>b[1]-a[1]).slice(0,3);
+      if(top.length)insights.append(node("small","","Your most logged feelings · "+top.map(([k,n])=>k+" ("+n+")").join(" · ")));
+      const ai=rows.filter(r=>r.day===day&&r.r?.reading?.primary).map(r=>r.r.reading.primary);
+      if(ai.length)insights.append(node("small","","Saved GPT interpretations for this day · "+[...new Set(ai)].join(", ")));
+      if(!monthly && count){
+        const best=Math.max(...logged);
+        insights.append(node("p","","This week you checked in on "+count+" of 7 days. Your highest rating was “"+labels[best-1]+"” on "+dates.filter((d,i)=>values[i]===best).map(d=>format(d)).join(", ")+". Unrated days are left out."));
+      }
+      if(monthly){
+        const grid=node("div","calendar");
+        for(const w of ["Mo","Tu","We","Th","Fr","Sa","Su"])grid.append(node("small","",w));
+        dates.forEach((d,i)=>{
+          const dayButton=make(String(i+1),()=>{selected=i;draw();root.querySelector('.calendar [aria-pressed=true]').focus()});
+          dayButton.disabled=i>lastDay();
+          if(!i)dayButton.style.gridColumnStart=(d.getDay()+6)%7+1;
+          dayButton.setAttribute("aria-pressed",String(selected===i));
+          dayButton.setAttribute("aria-label",format(d)+" · "+(labels[values[i]-1]||"No rating"));
+          if(values[i])dayButton.style.cssText="background:"+colors[values[i]-1]+";color:#211831";
+          grid.append(dayButton);
+        });
+        root.append(grid);
+      }
+      if(count) insights.append(make("Download mood card",()=>{
+        if(!confirm("Download a PNG with dates and mood ratings? This file is unencrypted. Notes and reflections are excluded."))return;
+        const card=node("canvas","");card.width=1100;card.height=620;
+        const pen=card.getContext("2d"),bg=pen.createLinearGradient(0,0,1100,620);
+        bg.addColorStop(0,"#34275d");bg.addColorStop(1,"#10152f");
+        pen.fillStyle=bg;pen.fillRect(0,0,1100,620);
+        pen.fillStyle="#b2eadc";pen.font="25px Arial";pen.fillText("BHAVANA    /    MY CHECK-INS",60,70);
+        pen.fillStyle="white";pen.font="48px Georgia";pen.fillText(period,60,143);
+        pen.font="22px Arial";
+        labels.forEach((l,i)=>{
+          const y=462-i*64;
+          pen.fillStyle=colors[i];pen.fillText(l,60,y+7);
+          pen.fillStyle="#ffffff25";pen.fillRect(190,y,860,1);
+        });
+        dates.forEach((d,i)=>{
+          const x=207+i*820/(dates.length-1);
+          pen.fillStyle="#d4ceee";pen.fillText(d.getDate(),x-8,510);
+          if(!values[i])return;
+          pen.fillStyle=colors[values[i]-1];pen.beginPath();pen.arc(x,526-values[i]*64,10,0,Math.PI*2);pen.fill();
+        });
+        pen.fillStyle="white";pen.fillText(count+" days logged   ·   "+range,60,574);
+        const link=node("a","");link.download="Bhavana-"+day+".png";link.href=card.toDataURL();link.click();
+      }));
+      root.append(insights,title,choices,feeling,journal,actions,status);
+
     }
     draw();
   }
   return {show, valid, update, week, month, dayKey};
 })();
+

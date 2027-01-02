@@ -100,6 +100,15 @@
   }
   landscape();
   new ResizeObserver(landscape).observe(horizon);
+  let aimX=0, aimY=0, dx=0, dy=0;
+  window.addEventListener("pointermove", e=>{
+    if(e.pointerType!=="mouse") return;
+    const bounds=sky.getBoundingClientRect();
+    const x=e.clientX-bounds.width/2,y=e.clientY-bounds.top-bounds.height/2;
+    const factor=Math.max(0,1-Math.hypot(x,y)/320);
+    aimX=x*.18*factor; aimY=y*.1*factor;
+  },{passive:true});
+  document.documentElement.addEventListener("pointerleave",()=>{aimX=aimY=0});
   const birth=performance.now();
   function draw(now) {
     requestAnimationFrame(draw);
@@ -120,7 +129,7 @@
       target = group ? group[1].slice(1).match(/../g).map(hex=>parseInt(hex,16)) : violet;
       phase = 0;
     }
-    const key = [w,h,emotion,listening].join("/");
+    const key = [w,h,emotion,listening,document.body.dataset.theme].join("/");
     if (still && key===stillKey) return;
     stillKey = still ? key : null;
     const thinking = busy && !listening;
@@ -152,9 +161,9 @@
     }
     c.setTransform(scale,0,0,scale,w*scale/2,(h/2-16)*scale);
     c.clearRect(-w/2,16-h/2,w,h);
-    c.globalCompositeOperation="lighter";
+    c.globalCompositeOperation=document.body.dataset.theme==="light"?"source-over":"lighter";
     const glow=c.createRadialGradient(0,0,0,0,0,radius*1.85);
-    glow.addColorStop(0,ink(.17));glow.addColorStop(.5,ink(.13));glow.addColorStop(1,ink(0));
+    glow.addColorStop(0,ink(.17+pulse*.34));glow.addColorStop(.5,ink(.13));glow.addColorStop(1,ink(0));
     c.fillStyle=glow;c.fillRect(-w/2,-h/2,w,h);
     const amplitude = feeling==="anger" ? .55+.65*Math.exp(-phase) : 1;
     c.lineWidth=1;
@@ -177,7 +186,17 @@
       c.fillStyle=ink(.34+.23*S(a)+pull*.23);
       c.beginPath();c.arc(x,y,i%7? .85:1.55,0,tau);c.fill();
     }
-    c.scale(radius,radius);
+    dx = still?0:dx+(aimX-dx)*.09;
+    dy = still?0:dy+(aimY-dy)*.09;
+    c.translate(dx,dy);
+    c.scale(radius*(1-gathering*.1),radius*(1-gathering*.1));
+    if(typing && !still){
+      for(let n=0;n<2;n++){
+        const u=(t*.6+n*.5)%1;
+        c.strokeStyle=ink(.34*(1-u));c.lineWidth=.013;
+        c.beginPath();c.arc(0,0,1+u*.56,0,tau);c.stroke();
+      }
+    }
     if(feeling==="surprise"&&!still&&phase<2.6){
       c.strokeStyle=ink(.52*(1-phase/2.6));c.lineWidth=.014;
       c.beginPath();c.arc(0,0,1+.29*phase,0,tau);c.stroke();

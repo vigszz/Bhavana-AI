@@ -185,7 +185,7 @@ async function reflect() {
             : null,
       })
     ).json();
-    render({ text, r, features, mode, date: new Date().toLocaleString() });
+    render({ text, r, features, mode, day: Mood.dayKey(new Date()), date: new Date().toLocaleString() });
   } catch (e) {
     say(note, e.message);
   } finally {
@@ -211,11 +211,15 @@ function tint(e) {
   ];
   document.body.style.setProperty("--accent", accent);
   sky.dataset.emotion = e;
+  document.body.dataset.scene = themes.find(x=>x[0].split(" ").includes(e))?.[0].split(" ")[0] || "neutral";
   document.body.style.backgroundColor = accent + "10";
   document.documentElement.style.background = "#080917";
 }
 function render(obj) {
   entry = obj;
+  if (document.body.classList.contains("focused") && document.fullscreenElement) document.exitFullscreen().catch(()=>{});
+  document.body.classList.remove("focused");
+  document.getElementById("exitFocus").hidden = true;
   home.hidden = true;
   result.hidden = false;
   stopVoice();
@@ -253,6 +257,9 @@ function render(obj) {
           name +
           ". Only you can say how well it fits.";
   more.hidden = feedback.hidden = rewritePanel.hidden = s;
+  const journeyPanel=document.getElementById("journey");
+  journeyPanel.hidden = !g?.trajectory?.length || s;
+  journeyPanel.open = !journeyPanel.hidden && obj.mode === "understand";
   more.open = !s && obj.mode !== "listen";
   feedback.open = rewritePanel.open = voicePanel.open = false;
   voicePanel.hidden = !obj.features || s;
@@ -600,6 +607,7 @@ async function recordAudio() {
     )
   )
     return;
+  window.dispatchEvent(new Event("quiet-room"));
   stopVoice();
   lock(true);
   let stream;
@@ -710,6 +718,7 @@ function previewVoice() {
 }
 async function speak(preview) {
   if (listening || busy) return;
+  window.dispatchEvent(new Event("quiet-room"));
   const text = preview || full,
     voice = voiceChoice.value,
     output = preview ? meter : voiceNotice;
