@@ -38,3 +38,24 @@ html.still button{transform:none!important}
   body *,body *::after,body *::before{animation:none!important;transition:none!important}
   body button:enabled:hover,body button:enabled:active,body #submitBtn:hover span{transform:none}
 }
+
+/* Night landscape stays behind the interactive surface. */
+.night{position:fixed;inset:0;overflow:hidden;pointer-events:none;
+ background:radial-gradient(ellipse at 50% 34%,#241d46 0%,transparent 63%),#080b20}
+.night .aurora{position:absolute;inset:-12%;background:
+ radial-gradient(ellipse 33% 42% at 15% 54%,#3687b5a6,transparent 85%),
+ radial-gradient(ellipse 35% 35% at 90% 55%,#c661a36b,transparent 90%),
+ radial-gradient(ellipse 38% 48% at 60% 40%,color-mix(in srgb,var(--accent,#9482ff) 23%,transparent),transparent);
+ animation:drift 21s ease-in-out infinite alternate}
+#horizon{position:absolute;inset:0;width:100%;height:100%;animation:unveil 1.75s cubic-bezier(.2,.7,.25,1) backwards}
+@keyframes drift{from{transform:translate(-3%,-3%) rotate(-4deg)}to{transform:translate(4%,3%) rotate(5deg)}}
+@keyframes unveil{from{opacity:.08;transform:translateY(4%) scale(1.08)}}
+@keyframes unfurl{from{transform:rotate(-90deg) scale(.4);opacity:0}to{transform:rotate(0) scale(1)}}
+header b svg{animation:unfurl 1.25s cubic-bezier(.18,.8,.3,1)}
+#home h1{animation-duration:.8s;animation-delay:.18s}
+#home>p{animation-delay:.28s}
+#home .moodLink,#modes{animation-delay:.36s}
+#home article{animation-delay:.44s}
+#examples{animation-delay:.52s}
+#home:focus-within *{animation-delay:0s}
+@media(prefers-reduced-motion:reduce){.night .aurora,#horizon,header b svg{animation:none}}

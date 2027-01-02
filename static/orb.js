@@ -43,6 +43,51 @@
     pen.lineWidth = 3;
     pen.stroke();
   }
+  // Paint a deterministic skyline only when its size changes.
+  const horizon = document.getElementById("horizon");
+  function landscape() {
+    const w=horizon.clientWidth,h=horizon.clientHeight;
+    if(!w || !h) return;
+    const scale=Math.min(1.5,1800/Math.max(w,h),devicePixelRatio||1);
+    horizon.width=Math.round(w*scale);
+    horizon.height=Math.round(h*scale);
+    const p=horizon.getContext("2d");
+    p.scale(scale,scale);
+    let seed=763;
+    const random=()=> (seed=seed*16807%2147483647)/2147483647;
+    for(let i=0;i<w*h/4500;i++){
+      const x=random()*w,y=random()*h*.67,r=random()**3*1.2+.35;
+      p.fillStyle="rgba(228,234,255,"+(.16+random()*.63)+")";
+      p.beginPath();p.arc(x,y,r,0,tau);p.fill();
+      if(r>1.4){
+        const glow=p.createRadialGradient(x,y,0,x,y,10);
+        glow.addColorStop(0,"#a2dbff70");glow.addColorStop(1,"#9bdfff00");
+        p.fillStyle=glow;p.fillRect(x-10,y-10,20,20);
+        p.fillRect(x-5,y-.4,10,.8);p.fillRect(x-.4,y-5,.8,10);
+      }
+    }
+    const haze=p.createLinearGradient(0,h*.38,0,h*.84);
+    haze.addColorStop(0,"#9582ff00");haze.addColorStop(.6,"#f1a6cb88");haze.addColorStop(1,"#745f9800");
+    p.fillStyle=haze;p.fillRect(0,0,w,h);
+    const layers=["#61568f99","#413f76ce","#292954","#191d40","#10142f","#090c20"];
+    layers.forEach((colour,i)=>{
+      p.beginPath();p.moveTo(0,h);
+      for(let x=0;x<=w+1;x+=1){
+        const z=x/w, u=z*12+i*17;
+        const ridge=.043*S(u)+.022*C(2.4*u)+.009*S(u*6)+.004*C(13*u)+.002*S(u*29);
+        const edge = w < 600 ? .17*Math.pow(Math.abs(2*z-1),3) : 0;
+        const y=.555+i*.067+.15*S(z*Math.PI)+ridge-edge;
+        p.lineTo(x,h*y);
+      }
+      p.lineTo(w,h);p.fillStyle=colour;p.fill();
+    });
+    const shade=p.createRadialGradient(w/2,h*.56,0,w/2,h*.56,Math.max(w*.51,300));
+    shade.addColorStop(0,"#090b20e8");shade.addColorStop(.45,"#090b20a3");shade.addColorStop(1,"#090b2000");
+    p.fillStyle=shade;p.fillRect(0,0,w,h);
+  }
+  landscape();
+  new ResizeObserver(landscape).observe(horizon);
+  const birth=performance.now();
   function draw(now) {
     requestAnimationFrame(draw);
     if (document.hidden || now-last<32) return;
@@ -86,7 +131,8 @@
     const ink = a => 'rgba('+rgb+','+a+')';
     const beat = feeling==="love" ? .024*Math.pow(Math.max(0,S(t*5)),6) : 0;
     const breath = feeling==="fear" ? .023 : .011;
-    const radius=h*(.277+pulse*.077+breath*S(t*2)+beat);
+    const opening = still || listening || busy ? 0 : Math.max(0,1-(now-birth)/1700)**2;
+    const radius=(1-.72*opening)*h*(.277+pulse*.077+breath*S(t*2)+beat);
     const scale = Math.min(devicePixelRatio||1,2);
     if(sky.width!==Math.round(w*scale)||sky.height!==Math.round(h*scale)){
       sky.width=Math.round(w*scale);sky.height=Math.round(h*scale);
@@ -111,10 +157,11 @@
     for(let i=1;i<(w<600?82:164);i++){
       const a=i*2.4+t, k=(i*.618+t*.24)%1;
       const drift=feeling==="joy"?((i*.73+phase*.08)%1-.5)*h*.85:S(i*72)*h*.41+4*S(a);
+      const pull=Math.max(gathering,opening);
       const orbit=radius*(1+2*(1-k));
-      const x=S(i*513)*w*.5*(1-gathering)+C(a)*orbit*gathering;
-      const y=drift*(1-gathering)+S(a)*orbit*gathering;
-      c.fillStyle=ink(.34+.23*S(a)+gathering*.23);
+      const x=S(i*513)*w*.5*(1-pull)+C(a)*orbit*pull;
+      const y=drift*(1-pull)+S(a)*orbit*pull;
+      c.fillStyle=ink(.34+.23*S(a)+pull*.23);
       c.beginPath();c.arc(x,y,i%7? .85:1.55,0,tau);c.fill();
     }
     c.scale(radius,radius);
