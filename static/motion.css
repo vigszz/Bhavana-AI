@@ -1,0 +1,40 @@
+@keyframes awaken{from{opacity:0;transform:scale(.87)}}
+@keyframes riseIn{from{opacity:0;transform:translateY(8px)}}
+@keyframes traceIn{from{clip-path:inset(-12px 100% -12px -12px)}to{clip-path:inset(-12px -12px -12px -12px)}}
+@keyframes glide{to{background-position:-200% 0}}
+#sky{animation:awaken 1.4s ease-out;transition:none}
+#home h1,#home>p,#home article,#home .moodLink,#modes,#examples,
+#result article,details[open]>.plot,details[open] .metric,.chosen{
+  animation:riseIn .48s ease-out backwards
+}
+#home>p{animation-delay:.08s}
+#home .moodLink,#modes{animation-delay:.14s}
+#home article,#result article{animation-delay:.2s}
+#examples{animation-delay:.25s}
+#home article,#result article{transition:border-color .45s,box-shadow .5s}
+#home article:focus-within,#result article{
+  border-color:color-mix(in srgb,var(--accent,#bba6ff) 42%,transparent);
+  box-shadow:0 8px 54px color-mix(in srgb,var(--accent,#bba6ff) 9%,transparent)
+}
+button{transition:transform .22s,background .25s,border-color .3s,box-shadow .25s}
+@media(hover:hover){button:enabled:hover{transform:translateY(-2px);box-shadow:0 5px 18px #0002}}
+button:enabled:active{transform:scale(.97)}
+#submitBtn span{transition:transform .3s}
+#submitBtn:hover span{transform:translateX(4px)}
+body.reflecting #submitBtn,#rewritten.pending{
+  background-image:linear-gradient(105deg,transparent 30%,#ffffff42 48%,transparent 65%);
+  background-size:200% 100%;animation:glide 2s linear infinite
+}
+#mic.recording{color:#a6eae0;border-color:#a6eae088}
+#voiceWave{position:static;display:block;width:100%;height:40px;margin:0 0 10px}
+#voiceWave[hidden]{display:none}
+details[open] .trace svg,details[open] .trace .dot{animation:traceIn .95s ease-out}
+#rewritten:not(:empty):not(.pending){animation:riseIn .45s ease-out}
+html.still *,html.still *::before,html.still *::after{
+  animation:none!important;transition:none!important;scroll-behavior:auto!important
+}
+html.still button{transform:none!important}
+@media(prefers-reduced-motion:reduce){
+  body *,body *::after,body *::before{animation:none!important;transition:none!important}
+  body button:enabled:hover,body button:enabled:active,body #submitBtn:hover span{transform:none}
+}

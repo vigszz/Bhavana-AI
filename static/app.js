@@ -159,6 +159,7 @@ async function reflect() {
   if (!text) return say(note, "Type a thought or choose an example.");
   if (cloud.checked && !checkCode()) return;
   lock(true);
+  document.body.classList.add("reflecting");
   say(note, "Taking a moment to understand…");
   try {
     let r = await (
@@ -181,6 +182,7 @@ async function reflect() {
   } catch (e) {
     say(note, e.message);
   } finally {
+    document.body.classList.remove("reflecting");
     lock(false);
   }
 }
@@ -195,13 +197,13 @@ const themes = [
   ["neutral uncertain", "#c3c9dd", 0],
 ];
 function tint(e) {
-  let [, accent, hue] = themes.find((x) => x[0].split(" ").includes(e)) || [
+  let [, accent] = themes.find((x) => x[0].split(" ").includes(e)) || [
     "",
     "#ccb6ff",
     0,
   ];
   document.body.style.setProperty("--accent", accent);
-  sky.style.filter = "hue-rotate(" + hue + "deg)";
+  sky.dataset.emotion = e;
   document.body.style.backgroundColor = accent + "10";
   document.documentElement.style.background = "#080917";
 }
@@ -330,7 +332,7 @@ function render(obj) {
   let tokens = full.match(/\S+\s*/gu) || [],
     i = 0;
   function tick() {
-    if (i >= tokens.length || motion.checked || s) return finish();
+    if (i >= tokens.length || motion.checked || matchMedia("(prefers-reduced-motion: reduce)").matches || s) return finish();
     let word = tokens[i++];
     answer.append(word);
     writer = setTimeout(
@@ -472,6 +474,7 @@ async function rewriteText() {
   if (!checkCode()) return;
   let target = entry;
   rewriteBtn.disabled = true;
+  rewritten.classList.add("pending");
   say(rewritten, "Rewriting…");
   try {
     let res = await request("rewrite", { text: entry.text, tone: tone.value }),
@@ -497,6 +500,7 @@ async function rewriteText() {
   } catch (e) {
     if (entry === target) say(rewritten, e.message);
   } finally {
+    rewritten.classList.remove("pending");
     rewriteBtn.disabled = false;
   }
 }
@@ -788,3 +792,4 @@ if (publicDemo) {
   void usage();
   window.addEventListener("focus", () => { if (!busy) void usage(); });
 }
+

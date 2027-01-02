@@ -474,6 +474,7 @@
 #policy a{color:#c9baff}
 [hidden]{display:none!important}
 </style>
+<link rel="stylesheet" href="/static/motion.css?v=1">
 <header>
   <b
     ><svg viewBox="0 0 40 40">
@@ -517,6 +518,7 @@
         placeholder="What’s on your mind?"
         maxlength="2000"
       ></textarea>
+      <canvas id="voiceWave" width="960" height="80" aria-hidden="true" hidden></canvas>
       <div class="row">
         <button id="mic" onclick="recordAudio()">
           <svg viewBox="0 0 24 24" style="color: #a6eae0">
@@ -694,6 +696,7 @@
     provider.</small
   >
   <label><input type="checkbox" id="motion" /> Reduce motion</label>
+  <label><input type="checkbox" id="welcome" /> Welcome me back on this browser</label>
   <button onclick="usage()">Check usage</button><small id="meter" role="status"></small
   ><button class="primary" onclick="prefs.close()">Done</button>
 </dialog>
@@ -723,7 +726,8 @@
   <div id="items"></div>
   <button id="eraseVault" hidden>Erase vault</button>
 </dialog>
-<script src="/static/app.js?v=vault1"></script>
+<script src="/static/app.js?v=motion1"></script>
 <script src="/static/mood.js?v=2"></script>
 <script src="/static/vault.js?v=3"></script>
-<script src="/static/orb.js"></script>
+<script src="/static/orb.js?v=motion1"></script>
+
